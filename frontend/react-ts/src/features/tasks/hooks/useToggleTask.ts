@@ -24,7 +24,7 @@ export function useToggleTask() {
         },
         onSettled: () => {
             // Invalidate and refetch
-            return queryClient.invalidateQueries({ queryKey: ['tasks'] })
+            queryClient.invalidateQueries({ queryKey: ['tasks'] })
         }
     });
 }

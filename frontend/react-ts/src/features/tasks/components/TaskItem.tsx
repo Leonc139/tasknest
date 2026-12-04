@@ -1,18 +1,19 @@
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
 import clsx from "clsx";
 import { Link } from "react-router";
 
-type TaskItemProps = { task: Task }
+type TaskItemProps = {
+    task: Task,
+    onDelete: (id: number) => void
+}
 
-const TaskItem = ({ task }: TaskItemProps) => {
+const TaskItem = ({ task, onDelete }: TaskItemProps) => {
     const { mutate, error: toggleError } = useToggleTask();
-    const { mutate: deleteMutate, isPending, error: deleteError } = useDeleteTask();
 
-    const errorMessage = toggleError?.message ?? deleteError?.message;
+    const errorMessage = toggleError?.message;
 
     return (
         <div>
@@ -32,10 +33,9 @@ const TaskItem = ({ task }: TaskItemProps) => {
 
                 <Button
                     variant="danger"
-                    disabled={isPending}
-                    onClick={() => deleteMutate(task.id)}
+                    onClick={() => onDelete(task.id)}
                 >
-                    {isPending ? "Menghapus..." : "Hapus"}
+                    {"Hapus"}
                 </Button>
             </div>
             {errorMessage && <p role="alert" className="mt-1 text-sm text-red-600">{errorMessage}</p>}
