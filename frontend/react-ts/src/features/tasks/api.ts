@@ -5,8 +5,17 @@ const tasksSchema = z.array(taskSchema)
 
 const TASKS_URL = `${import.meta.env.VITE_API_URL}/tasks`
 
+const request = async (url: string, options?: RequestInit): Promise<Response> => {
+    try {
+        return await fetch(url, options);
+    } catch {
+        throw new Error("Tidak dapat terhubung ke server");
+
+    }
+}
+
 export async function fetchTasks(): Promise<Task[]> {
-    const response = await fetch(TASKS_URL);
+    const response = await request(TASKS_URL);
     if (!response.ok) throw new Error(`Gagal memuat tugas (status ${response.status})`);
 
     const data = await response.json();
@@ -14,7 +23,7 @@ export async function fetchTasks(): Promise<Task[]> {
 }
 
 export async function createTask(input: CreateTaskInput): Promise<Task> {
-    const response = await fetch(TASKS_URL, {
+    const response = await request(TASKS_URL, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -32,7 +41,7 @@ export async function createTask(input: CreateTaskInput): Promise<Task> {
 }
 
 export async function toggleTask(id: number, completed: boolean): Promise<Task> {
-    const response = await fetch(`${TASKS_URL}/${id}`, {
+    const response = await request(`${TASKS_URL}/${id}`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
@@ -50,7 +59,7 @@ export async function toggleTask(id: number, completed: boolean): Promise<Task> 
 }
 
 export async function deleteTask(id: number): Promise<void> {
-    const response = await fetch(`${TASKS_URL}/${id}`, {
+    const response = await request(`${TASKS_URL}/${id}`, {
         method: 'DELETE',
     });
 
@@ -60,7 +69,7 @@ export async function deleteTask(id: number): Promise<void> {
 }
 
 export async function updateTask(id: number, data: UpdateTaskInput): Promise<Task> {
-    const response = await fetch(`${TASKS_URL}/${id}`, {
+    const response = await request(`${TASKS_URL}/${id}`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
