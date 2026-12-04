@@ -35,10 +35,10 @@ Server berjalan di http://localhost:3002. Database `data.db` dibuat otomatis.
 
 ### 2. Frontend
 
-Dari folder `frontend/react-ts`, buat file `.env`:
+Dari folder `frontend/react-ts`, salin file contoh environment:
 
-```
-VITE_API_URL=http://localhost:3002
+```bash
+cp .env.example .env
 ```
 
 Lalu jalankan:
