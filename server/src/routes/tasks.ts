@@ -1,15 +1,15 @@
 import { Router } from "express";
-import { createTaskSchema, Task } from "../schema";
-import { saveTasks } from "../storage";
+import { createTaskSchema } from "../schema";
+import { insertTask, listTasks, removeTask, updateTask } from "../storage";
 
-export default function createTasksRouter(tasks: Task[]) {
+export default function createTasksRouter() {
     const router = Router();
 
     router.get("/", (_req, res) => {
-        res.json(tasks)
+        res.json(listTasks())
     });
 
-    router.post("/", async (req, res) => {
+    router.post("/", (req, res) => {
         const result = createTaskSchema.safeParse(req.body);
 
         if (!result.success) {
@@ -17,45 +17,26 @@ export default function createTasksRouter(tasks: Task[]) {
             return;
         }
 
-        // Cari ID
-        const nextId = Math.max(0, ...tasks.map((task) => task.id)) + 1;
-
-        // Gabung data dengan id dan data baru
-        const newTask: Task = { id: nextId, ...result.data }
-
-        tasks.push(newTask);
-
-        await saveTasks(tasks);
+        const newTask = insertTask(result.data);
 
         res.status(201).json(newTask)
     });
 
-    router.delete("/:id", async (req, res) => {
+    router.delete("/:id", (req, res) => {
         const taskId = Number(req.params.id);
 
-        const taskIndex = tasks.findIndex((task) => task.id === taskId);
+        const removed = removeTask(taskId);
 
-        if (taskIndex === -1) {
+        if (!removed) {
             res.status(404).json({ message: "Data tidak ditemukan" })
             return;
         }
-
-        tasks.splice(taskIndex, 1);
-
-        await saveTasks(tasks);
 
         res.status(204).send();
     });
 
-    router.patch("/:id", async (req, res) => {
+    router.patch("/:id", (req, res) => {
         const taskId = Number(req.params.id);
-
-        const taskIndex = tasks.findIndex((task) => task.id === taskId);
-
-        if (taskIndex === -1) {
-            res.status(404).json({ message: "Data tidak ditemukan" })
-            return;
-        }
 
         const result = createTaskSchema.partial().safeParse(req.body)
         if (!result.success) {
@@ -63,10 +44,12 @@ export default function createTasksRouter(tasks: Task[]) {
             return;
         }
 
-        const updatedTask = { ...tasks[taskIndex], ...result.data };
-        tasks[taskIndex] = updatedTask;
+        const updatedTask = updateTask(taskId, result.data);
 
-        await saveTasks(tasks);
+        if (!updatedTask) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
 
         res.status(200).json(updatedTask)
     });

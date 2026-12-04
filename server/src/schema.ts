@@ -10,3 +10,4 @@ export const taskSchema = z.object({
 export const createTaskSchema = taskSchema.omit({ id: true })
 
 export type Task = z.infer<typeof taskSchema>
+export type CreateTaskInput = z.infer<typeof createTaskSchema>
