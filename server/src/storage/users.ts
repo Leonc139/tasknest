@@ -3,7 +3,7 @@ import { hashPassword } from "../lib/password";
 import { RegisterInput } from "../schema";
 import * as z from "zod";
 
-const userRowSchema = z.object({
+export const userRowSchema = z.object({
     id: z.number(),
     username: z.string(),
     email: z.email(),

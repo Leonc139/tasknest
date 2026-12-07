@@ -2,7 +2,7 @@ import { Router } from "express";
 import { loginSchema, registerSchema } from "../schema";
 import { findUserByEmail, insertUser, userExists } from "../storage/users";
 import { verifyPassword } from "../lib/password";
-import { createSession, deleteSession } from "../storage/sessions";
+import { createSession, deleteSession, findUserBySession } from "../storage/sessions";
 
 export function createAuthRouter() {
     const router = Router();
@@ -64,6 +64,18 @@ export function createAuthRouter() {
 
         res.clearCookie("session_id");
         res.status(204).send();
+    })
+
+    router.get("/me", (req, res) => {
+        const sessionId = req.cookies.session_id;
+        const user = sessionId ? findUserBySession(sessionId) : undefined;
+
+        if (!user) {
+            res.status(401).json({ message: "Belum login" })
+            return;
+        }
+
+        res.status(200).json(user);
     })
 
     return router;
