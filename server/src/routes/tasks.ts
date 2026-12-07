@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createTaskSchema } from "../schema";
-import { insertTask, listTasks, removeTask, updateTask } from "../storage";
+import { insertTask, listTasks, removeTask, updateTask } from "../storage/tasks";
 
 export default function createTasksRouter() {
     const router = Router();
@@ -54,5 +54,5 @@ export default function createTasksRouter() {
         res.status(200).json(updatedTask)
     });
 
-    return router
+    return router;
 }

@@ -1,6 +1,6 @@
-import { CreateTaskInput, Task, taskSchema } from "./schema";
+import { CreateTaskInput, Task, taskSchema } from "../schema";
 import * as z from "zod";
-import db from "./db";
+import db from "../db";
 
 // FROM DB
 export function listTasks(): Task[] {
