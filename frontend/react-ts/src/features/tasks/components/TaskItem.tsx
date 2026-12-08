@@ -23,11 +23,11 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                     aria-label={`Tandai ${task.title}`}
                     checked={task.completed}
                     onChange={() => mutate({ id: task.id, completed: !task.completed })}
-                    className="size-4 cursor-pointer accent-blue-600"
+                    className="size-5 cursor-pointer accent-blue-600"
                 />
                 <Link
                     to={`/tasks/${task.id}`}
-                    className={clsx("flex-1", task.completed && 'line-through text-gray-400')}
+                    className={clsx("min-w-0 flex-1 wrap-anywhere", task.completed && 'line-through text-gray-400')}
                 >
                     {task.title}
                 </Link>

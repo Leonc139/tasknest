@@ -22,7 +22,7 @@ export default function TaskEditForm({ task }: TaskEditFormProps) {
         defaultValues: { title: task.title, priority: task.priority },
     });
 
-    const { mutate, isPending } = useUpdateTask()
+    const { mutate, isPending, isSuccess, error } = useUpdateTask()
 
     const onSubmit = (data: UpdateTaskInput) => {
         mutate({ id: task.id, data });
@@ -31,20 +31,20 @@ export default function TaskEditForm({ task }: TaskEditFormProps) {
     return (
         <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
             <FormField
-                label="Title"
+                label="Judul"
                 error={errors.title?.message}
             >
                 {(fieldProps) => (
                     <Input
                         type="text"
-                        placeholder="Tulis title..."
+                        placeholder="Tulis judul tugas..."
                         {...fieldProps}
                         {...register("title")}
                     />
                 )}
             </FormField>
             <FormField
-                label="Priority"
+                label="Prioritas"
                 error={errors.priority?.message}
             >
                 {(fieldProps) => (
@@ -62,6 +62,19 @@ export default function TaskEditForm({ task }: TaskEditFormProps) {
                     </Select>
                 )}
             </FormField>
+
+            {error && (
+                <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-600">
+                    {error.message}
+                </p>
+            )}
+
+            {isSuccess && (
+                <p role="status" className="rounded-md bg-green-50 p-3 text-sm text-green-600">
+                    Perubahan tersimpan
+                </p>
+            )}
+
             <Button
                 type="submit"
                 disabled={isPending}

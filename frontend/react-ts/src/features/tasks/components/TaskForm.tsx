@@ -34,20 +34,20 @@ export default function TaskForm() {
     return (
         <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
             <FormField
-                label="Title"
+                label="Judul"
                 error={errors.title?.message}
             >
                 {(fieldProps) => (
                     <Input
                         type="text"
-                        placeholder="Tulis title..."
+                        placeholder="Tulis judul tugas..."
                         {...fieldProps}
                         {...register("title")}
                     />
                 )}
             </FormField>
             <FormField
-                label="Priority"
+                label="Prioritas"
                 error={errors.priority?.message}
             >
                 {(fieldProps) => (

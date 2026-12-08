@@ -20,17 +20,21 @@ function TaskDetailPage() {
     if (!taskById) return <p>Task tidak ditemukan.</p>
 
     return (
-        <div className="flex flex-col gap-2">
-            <Link to="/" className="flex gap-2">
-                <CircleArrowLeft aria-hidden="true" />
-                <span className="underline">Kembali ke daftar</span>
+        <div className="flex flex-col gap-4">
+            <Link to="/" className="flex items-center gap-2 self-start text-sm text-gray-500 hover:text-blue-600">
+                <CircleArrowLeft aria-hidden="true" className="size-4" />
+                Kembali ke daftar
             </Link>
-            <h1 className="text-3xl font-bold">Task Detail</h1>
 
-            <div>{taskById.title}</div>
-            <Badge priority={taskById.priority} className="self-start" />
+            <div className="flex flex-col gap-2">
+                <h1 className="text-2xl font-bold wrap-anywhere">{taskById.title}</h1>
+                <Badge priority={taskById.priority} className="self-start" />
+            </div>
 
-            <TaskEditForm key={taskById.id} task={taskById} />
+            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                <h2 className="mb-3 font-semibold">Ubah tugas</h2>
+                <TaskEditForm key={taskById.id} task={taskById} />
+            </div>
         </div>
     )
 }
