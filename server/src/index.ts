@@ -16,8 +16,8 @@ app.use(cookieParser());
 
 async function start() {
     await initDb();
-    app.use("/tasks", requireAuth, createTasksRouter())
-    app.use("/auth", createAuthRouter())
+    app.use("/api/tasks", requireAuth, createTasksRouter())
+    app.use("/api/auth", createAuthRouter())
 
     app.listen(3002, () => {
         console.log("server jalan di http://localhost:3002")
