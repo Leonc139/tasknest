@@ -3,6 +3,7 @@ import cors from "cors"
 import createTasksRouter from "./routes/tasks";
 import { createAuthRouter } from "./routes/auth";
 import cookieParser from "cookie-parser";
+import { requireAuth } from "./middleware/requireAuth";
 
 const app = express();
 app.use(express.json());
@@ -13,7 +14,7 @@ app.use(cors({
 app.use(cookieParser());
 
 function start() {
-    app.use("/tasks", createTasksRouter())
+    app.use("/tasks", requireAuth, createTasksRouter())
     app.use("/auth", createAuthRouter())
 
     app.listen(3002, () => {

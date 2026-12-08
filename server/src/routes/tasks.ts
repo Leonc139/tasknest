@@ -6,7 +6,7 @@ export default function createTasksRouter() {
     const router = Router();
 
     router.get("/", (_req, res) => {
-        res.json(listTasks())
+        res.json(listTasks(res.locals.userId))
     });
 
     router.post("/", (req, res) => {
@@ -17,7 +17,7 @@ export default function createTasksRouter() {
             return;
         }
 
-        const newTask = insertTask(result.data);
+        const newTask = insertTask(result.data, res.locals.userId);
 
         res.status(201).json(newTask)
     });
@@ -25,7 +25,7 @@ export default function createTasksRouter() {
     router.delete("/:id", (req, res) => {
         const taskId = Number(req.params.id);
 
-        const removed = removeTask(taskId);
+        const removed = removeTask(taskId, res.locals.userId);
 
         if (!removed) {
             res.status(404).json({ message: "Data tidak ditemukan" })
@@ -44,7 +44,7 @@ export default function createTasksRouter() {
             return;
         }
 
-        const updatedTask = updateTask(taskId, result.data);
+        const updatedTask = updateTask(taskId, result.data, res.locals.userId);
 
         if (!updatedTask) {
             res.status(404).json({ message: "Data tidak ditemukan" })
