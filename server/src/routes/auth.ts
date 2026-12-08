@@ -45,7 +45,8 @@ export function createAuthRouter() {
         res.cookie("session_id", session.id, {
             httpOnly: true,
             sameSite: "lax",
-            expires: new Date(session.expiresAt)
+            expires: new Date(session.expiresAt),
+            secure: process.env.NODE_ENV === "production"
         });
 
         res.status(200).json({
