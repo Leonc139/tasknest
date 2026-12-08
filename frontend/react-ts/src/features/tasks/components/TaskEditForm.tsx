@@ -4,9 +4,9 @@ import { taskSchema, updateTaskSchema, type Task, type UpdateTaskInput } from '@
 import Button from "@/components/ui/Button";
 import FormField from "@/components/ui/FormField";
 import { useUpdateTask } from "@/features/tasks/hooks/useUpdateTask";
-import { capitalize } from "@/lib/format";
 import Select from "@/components/ui/Select";
 import Input from "@/components/ui/Input";
+import { priorityLabels } from "@/features/tasks/constants";
 
 type TaskEditFormProps = { task: Task }
 
@@ -55,7 +55,7 @@ export default function TaskEditForm({ task }: TaskEditFormProps) {
                         {priorityOptions.map((priority) => {
                             return (
                                 <option key={priority} value={priority}>
-                                    {capitalize(priority)}
+                                    {priorityLabels[priority]}
                                 </option>
                             )
                         })}

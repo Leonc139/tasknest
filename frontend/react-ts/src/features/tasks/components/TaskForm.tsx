@@ -4,9 +4,9 @@ import { createTaskSchema, taskSchema, type CreateTaskInput } from '@/features/t
 import { useCreateTask } from '@/features/tasks/hooks/useCreateTask';
 import Button from "@/components/ui/Button";
 import FormField from "@/components/ui/FormField";
-import { capitalize } from "@/lib/format";
 import Select from "@/components/ui/Select";
 import Input from "@/components/ui/Input";
+import { priorityLabels } from "@/features/tasks/constants";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -58,7 +58,7 @@ export default function TaskForm() {
                         {priorityOptions.map((priority) => {
                             return (
                                 <option key={priority} value={priority}>
-                                    {capitalize(priority)}
+                                    {priorityLabels[priority]}
                                 </option>
                             )
                         })}

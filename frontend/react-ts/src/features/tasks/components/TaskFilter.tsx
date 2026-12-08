@@ -1,10 +1,10 @@
 import Button from "@/components/ui/Button";
+import { priorityLabels } from "@/features/tasks/constants";
 import { taskSchema } from "@/features/tasks/schema";
 import {
     useTaskFilterStore,
     type PriorityFilter,
 } from "@/features/tasks/store";
-import { capitalize } from "@/lib/format";
 
 const filterOptions: PriorityFilter[] = [
     "all",
@@ -27,7 +27,7 @@ export default function TaskFilter() {
                         variant={condition ? "primary" : "secondary"}
                         onClick={() => setPriority(option)}
                     >
-                        {capitalize(option)}
+                        {option === "all" ? "Semua" : priorityLabels[option]}
                     </Button>
                 );
             })}
