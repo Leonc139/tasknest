@@ -1,18 +1,10 @@
 import { taskSchema, type CreateTaskInput, type Task, type UpdateTaskInput } from "@/features/tasks/schema";
+import { request } from "@/lib/request";
 import * as z from "zod";
 
 const tasksSchema = z.array(taskSchema)
 
 const TASKS_URL = `${import.meta.env.VITE_API_URL}/tasks`
-
-const request = async (url: string, options?: RequestInit): Promise<Response> => {
-    try {
-        return await fetch(url, options);
-    } catch {
-        throw new Error("Tidak dapat terhubung ke server");
-
-    }
-}
 
 export async function fetchTasks(): Promise<Task[]> {
     const response = await request(TASKS_URL);

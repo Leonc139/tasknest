@@ -17,16 +17,14 @@ function FormField({ label, error, children }: FormFieldProps) {
     const errorId = `${id}-error`;
 
     return (
-        <div className="flex gap-2">
-            <label htmlFor={id} className="flex items-center w-20">{label}</label>
-            <div className="flex flex-col gap-1">
-                {children({
-                    id,
-                    "aria-invalid": !!error,
-                    "aria-describedby": error ? errorId : undefined,
-                })}
-                {error && <p id={errorId} role="alert">{error}</p>}
-            </div>
+        <div className="flex flex-col gap-1">
+            <label htmlFor={id} className="text-sm font-medium text-gray-700">{label}</label>
+            {children({
+                id,
+                "aria-invalid": !!error,
+                "aria-describedby": error ? errorId : undefined,
+            })}
+            {error && <p id={errorId} role="alert" className="text-sm text-red-600">{error}</p>}
         </div>
     )
 }

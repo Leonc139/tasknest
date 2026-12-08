@@ -8,16 +8,16 @@ type ButtonProps = ComponentProps<"button"> & {
 }
 
 const buttonStyles: Record<Variant, string> = {
-    primary: "bg-blue-500 text-white disabled:bg-gray-400 disabled:text-gray-600",
-    danger: "bg-red-500 text-white disabled:bg-gray-400 disabled:text-gray-600",
-    secondary: "border border-blue-400 bg-white text-black disabled:bg-gray-400 disabled:text-gray-600",
+    primary: "bg-blue-500 text-white disabled:bg-gray-400 disabled:text-gray-600 hover:bg-blue-600",
+    danger: "bg-red-500 text-white disabled:bg-gray-400 disabled:text-gray-600 hover:bg-red-600",
+    secondary: "border border-blue-400 bg-white text-black disabled:bg-gray-400 disabled:text-gray-600 hover:bg-blue-50",
 };
 
 const Button = ({ variant = "primary", className, ...props }: ButtonProps) => {
     return (
         <button
             type="button"
-            className={clsx("rounded-sm py-1 px-2", buttonStyles[variant], className)}
+            className={clsx("rounded-md py-2 px-4 text-sm font-medium cursor-pointer disabled:cursor-not-allowed", buttonStyles[variant], className)}
             {...props}
         />
     )

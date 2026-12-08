@@ -1,1 +1,40 @@
 @import "tailwindcss";
+
+@supports (appearance: base-select) {
+  .custom-select,
+  .custom-select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* panah bawaan disembunyikan, kita sudah pakai ChevronDown */
+  .custom-select::picker-icon {
+    display: none;
+  }
+
+  /* kotak daftar */
+  .custom-select::picker(select) {
+    margin-top: 4px;
+    padding: 4px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 0.1);
+  }
+
+  /* tiap pilihan */
+  .custom-select option {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .custom-select option:hover,
+  .custom-select option:focus {
+    background: #eff6ff;
+  }
+
+  .custom-select option:checked {
+    color: #2563eb;
+    font-weight: 600;
+  }
+}
