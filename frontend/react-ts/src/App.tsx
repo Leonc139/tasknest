@@ -1,3 +1,4 @@
+import GuestRoute from "@/components/GuestRoute"
 import Layout from "@/components/Layout"
 import ProtectedRoute from "@/components/ProtectedRoute"
 import LoginPage from "@/pages/auth/LoginPage"
@@ -12,8 +13,10 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         {/* bebas dibuka */}
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
 
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>

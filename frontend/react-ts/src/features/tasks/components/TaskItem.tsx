@@ -1,8 +1,8 @@
 import Badge from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
 import clsx from "clsx";
+import { Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
 type TaskItemProps = {
@@ -17,12 +17,14 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
 
     return (
         <div>
-            <div className="flex items-center gap-3 rounded-md border border-gray-200 bg-white px-3 py-2">
+            <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:border-blue-300">
                 <input
                     type="checkbox"
                     aria-label={`Tandai ${task.title}`}
                     checked={task.completed}
-                    onChange={() => mutate({ id: task.id, completed: !task.completed })} />
+                    onChange={() => mutate({ id: task.id, completed: !task.completed })}
+                    className="size-4 cursor-pointer accent-blue-600"
+                />
                 <Link
                     to={`/tasks/${task.id}`}
                     className={clsx("flex-1", task.completed && 'line-through text-gray-400')}
@@ -31,12 +33,14 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                 </Link>
                 <Badge priority={task.priority} />
 
-                <Button
-                    variant="danger"
+                <button
+                    type="button"
                     onClick={() => onDelete(task.id)}
+                    aria-label={`Hapus ${task.title}`}
+                    className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
                 >
-                    {"Hapus"}
-                </Button>
+                    <Trash2 aria-hidden="true" className="size-4" />
+                </button>
             </div>
             {errorMessage && <p role="alert" className="mt-1 text-sm text-red-600">{errorMessage}</p>}
         </div>
