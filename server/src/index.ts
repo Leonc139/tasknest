@@ -4,6 +4,7 @@ import createTasksRouter from "./routes/tasks";
 import { createAuthRouter } from "./routes/auth";
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware/requireAuth";
+import { initDb } from "./db";
 
 const app = express();
 app.use(express.json());
@@ -13,7 +14,8 @@ app.use(cors({
 }));
 app.use(cookieParser());
 
-function start() {
+async function start() {
+    await initDb();
     app.use("/tasks", requireAuth, createTasksRouter())
     app.use("/auth", createAuthRouter())
 

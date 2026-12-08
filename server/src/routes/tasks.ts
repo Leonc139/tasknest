@@ -5,11 +5,11 @@ import { insertTask, listTasks, removeTask, updateTask } from "../storage/tasks"
 export default function createTasksRouter() {
     const router = Router();
 
-    router.get("/", (_req, res) => {
-        res.json(listTasks(res.locals.userId))
+    router.get("/", async (_req, res) => {
+        res.json(await listTasks(res.locals.userId))
     });
 
-    router.post("/", (req, res) => {
+    router.post("/", async (req, res) => {
         const result = createTaskSchema.safeParse(req.body);
 
         if (!result.success) {
@@ -17,15 +17,15 @@ export default function createTasksRouter() {
             return;
         }
 
-        const newTask = insertTask(result.data, res.locals.userId);
+        const newTask = await insertTask(result.data, res.locals.userId);
 
         res.status(201).json(newTask)
     });
 
-    router.delete("/:id", (req, res) => {
+    router.delete("/:id", async (req, res) => {
         const taskId = Number(req.params.id);
 
-        const removed = removeTask(taskId, res.locals.userId);
+        const removed = await removeTask(taskId, res.locals.userId);
 
         if (!removed) {
             res.status(404).json({ message: "Data tidak ditemukan" })
@@ -35,7 +35,7 @@ export default function createTasksRouter() {
         res.status(204).send();
     });
 
-    router.patch("/:id", (req, res) => {
+    router.patch("/:id", async (req, res) => {
         const taskId = Number(req.params.id);
 
         const result = createTaskSchema.partial().safeParse(req.body)
@@ -44,7 +44,7 @@ export default function createTasksRouter() {
             return;
         }
 
-        const updatedTask = updateTask(taskId, result.data, res.locals.userId);
+        const updatedTask = await updateTask(taskId, result.data, res.locals.userId);
 
         if (!updatedTask) {
             res.status(404).json({ message: "Data tidak ditemukan" })

@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from "express";
 import { findUserBySession } from "../storage/sessions";
 
-export function requireAuth(req: Request, res: Response, next: NextFunction) {
+export async function requireAuth(req: Request, res: Response, next: NextFunction) {
     const sessionId = req.cookies.session_id;
-    const user = sessionId ? findUserBySession(sessionId) : undefined;
+    const user = sessionId ? await findUserBySession(sessionId) : undefined;
 
     if (!user) {
         res.status(401).json({ message: "Belum login" })

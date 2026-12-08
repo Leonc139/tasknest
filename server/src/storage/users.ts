@@ -10,15 +10,20 @@ export const userRowSchema = z.object({
     password_hash: z.string()
 })
 
-export function userExists(email: string, username: string): boolean {
-    const row = db.prepare("SELECT id FROM users WHERE email = ? OR username = ?").get(email, username);
-    return !!row;
+export async function userExists(email: string, username: string): Promise<boolean> {
+    const result = await db.execute({
+        sql: "SELECT id FROM users WHERE email = ? OR username = ?",
+        args: [email, username],
+    });
+    return result.rows.length > 0;
 }
 
-export function insertUser(input: RegisterInput) {
-    const result = db
-        .prepare("INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)")
-        .run(input.email, input.username, hashPassword(input.password))
+export async function insertUser(input: RegisterInput) {
+    const result = await db
+        .execute({
+            sql: "INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)",
+            args: [input.email, input.username, hashPassword(input.password)]
+        })
 
     return {
         id: Number(result.lastInsertRowid),
@@ -27,8 +32,12 @@ export function insertUser(input: RegisterInput) {
     }
 }
 
-export function findUserByEmail(email: string) {
-    const row = db.prepare("SELECT id, username, email, password_hash FROM users WHERE email = ?").get(email)
+export async function findUserByEmail(email: string) {
+    const result = await db.execute({
+        sql: "SELECT id, username, email, password_hash FROM users WHERE email = ?",
+        args: [email]
+    })
+    const row = result.rows[0];
     if (!row) return undefined
 
     return userRowSchema.parse(row);
