@@ -41,7 +41,7 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                         </span>
 
                         {task.dueDate && (
-                            <p className={clsx("text-sm", overdue ? "text-red-600" : "text-gray-500")}>
+                            <p className={clsx("text-xs sm:text-sm", overdue ? "text-red-600" : "text-gray-500")}>
                                 {overdue && "Terlambat · "}
                                 {displayDate(task.dueDate)}
                             </p>

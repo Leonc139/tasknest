@@ -76,7 +76,7 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                             aria-pressed={active}
                             onClick={() => setStatus(option.value)}
                             className={clsx(
-                                "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition",
+                                "cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm",
                                 active
                                     ? "bg-white text-blue-600 shadow-sm"
                                     : "text-gray-500 hover:text-gray-700",
@@ -94,7 +94,7 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as PriorityFilter)}
                 >
-                    <option value="all">Semua prioritas</option>
+                    <option value="all">Prioritas</option>
                     {priorityOptions.map((option) => (
                         <option key={option} value={option}>
                             {priorityLabels[option]}
@@ -108,8 +108,8 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                     onChange={(e) => setSort(e.target.value as SortOption)}
                 >
                     <option value="newest">Terbaru</option>
-                    <option value="dueDate">Tenggat terdekat</option>
-                    <option value="priority">Prioritas tertinggi</option>
+                    <option value="dueDate">Tenggat</option>
+                    <option value="priority">Prioritas</option>
                 </Select>
             </div>
 
@@ -128,6 +128,6 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                     Reset
                 </button>
             </div>
-        </div>
+        </div >
     );
 }

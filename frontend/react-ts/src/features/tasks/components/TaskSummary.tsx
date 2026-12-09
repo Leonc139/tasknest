@@ -18,11 +18,11 @@ export default function TaskSummary({ tasks }: TaskSummaryProps) {
     return (
         <div className="grid grid-cols-3 gap-3">
             {items.map((item) => (
-                <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                    <p className={clsx("text-2xl font-bold", item.highlight && "text-red-600")}>
+                <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-3 text-center shadow-sm sm:p-4">
+                    <p className={clsx("text-xl font-bold sm:text-2xl", item.highlight && "text-red-600")}>
                         {item.value}
                     </p>
-                    <p className="text-sm text-gray-500">{item.label}</p>
+                    <p className="text-xs text-gray-500 sm:text-sm">{item.label}</p>
                 </div>
             ))}
         </div>

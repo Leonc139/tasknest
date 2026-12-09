@@ -57,13 +57,16 @@ function TaskListPage() {
     return (
         <section className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-                <h1 className="text-3xl font-bold text-blue-600">Daftar Tugas</h1>
+                <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl">Daftar Tugas</h1>
                 <Button
+                    aria-label="Tambah tugas"
                     onClick={() => { resetCreate(); setIsAddOpen(true); }}
                     className="flex shrink-0 items-center gap-2"
                 >
                     <Plus aria-hidden="true" className="size-4" />
-                    Tambah tugas
+                    <span>
+                        Tambah<span className="hidden sm:inline"> tugas</span>
+                    </span>
                 </Button>
             </div>
 

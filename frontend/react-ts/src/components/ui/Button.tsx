@@ -17,7 +17,7 @@ const Button = ({ variant = "primary", className, ...props }: ButtonProps) => {
     return (
         <button
             type="button"
-            className={clsx("rounded-md py-2 px-4 text-sm font-medium cursor-pointer disabled:cursor-not-allowed", buttonStyles[variant], className)}
+            className={clsx("rounded-md px-3 py-2 text-sm font-medium sm:px-4 cursor-pointer disabled:cursor-not-allowed", buttonStyles[variant], className)}
             {...props}
         />
     )

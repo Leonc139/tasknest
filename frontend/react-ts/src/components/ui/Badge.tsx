@@ -10,7 +10,7 @@ type BadgeProps = ComponentProps<"span"> & {
 const Badge = ({ priority, className, ...props }: BadgeProps) => {
     return (
         <span
-            className={clsx("rounded-full px-2", priorityStyles[priority], className)}
+            className={clsx("rounded-full px-2 text-xs sm:text-sm", priorityStyles[priority], className)}
             {...props}
         >
             {priorityLabels[priority]}
