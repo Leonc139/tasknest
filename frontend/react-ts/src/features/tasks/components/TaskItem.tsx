@@ -29,23 +29,27 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                     onChange={() => mutate({ id: task.id, completed: !task.completed })}
                     className="size-5 cursor-pointer accent-blue-600"
                 />
-                <div className="min-w-0 flex-1">
-                    <Link
-                        to={`/tasks/${task.id}`}
-                        className={clsx("wrap-anywhere", task.completed && 'line-through text-gray-400')}
-                    >
-                        {task.title}
-                    </Link>
+                <Link
+                    to={`/tasks/${task.id}`}
+                    className="flex min-w-0 flex-1 items-center justify-between gap-3"
+                >
+                    <div className="min-w-0">
+                        <span
+                            className={clsx("wrap-anywhere", task.completed && 'line-through text-gray-400')}
+                        >
+                            {task.title}
+                        </span>
 
-                    {task.dueDate && (
-                        <p className={clsx("text-sm", overdue ? "text-red-600" : "text-gray-500")}>
-                            {overdue && "Terlambat · "}
-                            {displayDate(task.dueDate)}
-                        </p>
-                    )}
-                </div>
+                        {task.dueDate && (
+                            <p className={clsx("text-sm", overdue ? "text-red-600" : "text-gray-500")}>
+                                {overdue && "Terlambat · "}
+                                {displayDate(task.dueDate)}
+                            </p>
+                        )}
+                    </div>
 
-                <Badge priority={task.priority} />
+                    <Badge priority={task.priority} />
+                </Link>
 
                 <button
                     type="button"

@@ -1,23 +1,31 @@
+import Button from "@/components/ui/Button";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import Modal from "@/components/ui/Modal";
 import TaskFilter from "@/features/tasks/components/TaskFilter";
 import TaskForm from "@/features/tasks/components/TaskForm";
 import TaskItem from "@/features/tasks/components/TaskItem"
 import TaskSummary from "@/features/tasks/components/TaskSummary";
+import { useCreateTask } from "@/features/tasks/hooks/useCreateTask";
 import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
-import type { Task } from "@/features/tasks/schema";
+import type { Task, TaskFormValues } from "@/features/tasks/schema";
 import { useTaskFilterStore } from "@/features/tasks/store";
-import { sortTask } from "@/features/tasks/utils";
+import { sortTasks } from "@/features/tasks/utils";
+import { Plus } from "lucide-react";
 import { useState } from "react";
+
+const emptyValues: TaskFormValues = { title: "", priority: "low", dueDate: "", description: "" };
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
     const { mutate: deleteTask, isPending: deletePending, error: deleteError } = useDeleteTask();
+    const { mutate: createTask, isPending: isCreating, error: createError, reset: resetCreate } = useCreateTask();
 
     const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
+    const [isAddOpen, setIsAddOpen] = useState(false);
 
     const priority = useTaskFilterStore((state) => state.priority);
     const search = useTaskFilterStore((state) => state.search);
@@ -29,7 +37,7 @@ function TaskListPage() {
 
     const keyword = search.trim().toLowerCase();
 
-    const filteredTasks = sortTask(
+    const filteredTasks = sortTasks(
         data.filter(
             (task) =>
                 (priority === "all" || task.priority === priority) &&
@@ -46,16 +54,21 @@ function TaskListPage() {
 
     return (
         <section className="flex flex-col gap-4">
-            <div>
-                <h1 className="text-3xl font-bold text-blue-600">Daftar Tugas</h1>
-                <p className="text-sm text-gray-500">{doneCount} dari {data.length} tugas selesai</p>
+            <div className="flex items-start justify-between gap-3">
+                <div>
+                    <h1 className="text-3xl font-bold text-blue-600">Daftar Tugas</h1>
+                    <p className="text-sm text-gray-500">{doneCount} dari {data.length} tugas selesai</p>
+                </div>
+                <Button
+                    onClick={() => { resetCreate(); setIsAddOpen(true); }}
+                    className="flex shrink-0 items-center gap-2"
+                >
+                    <Plus aria-hidden="true" className="size-4" />
+                    Tambah tugas
+                </Button>
             </div>
 
             <TaskSummary tasks={data} />
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                <TaskForm />
-            </div>
 
             <TaskFilter />
 
@@ -85,6 +98,18 @@ function TaskListPage() {
                     setTaskToDelete(null);
                 }}
             />
+
+            <Modal open={isAddOpen} title="Tambah tugas" onClose={() => setIsAddOpen(false)}>
+                <TaskForm
+                    defaultValues={emptyValues}
+                    submitLabel="Tambah"
+                    isPending={isCreating}
+                    error={createError?.message}
+                    onSubmit={(data) =>
+                        createTask({ ...data, completed: false }, { onSuccess: () => setIsAddOpen(false) })
+                    }
+                />
+            </Modal>
         </section>
     )
 }

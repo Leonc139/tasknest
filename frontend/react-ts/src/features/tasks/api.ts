@@ -1,4 +1,4 @@
-import { taskSchema, type CreateTaskInput, type Task, type UpdateTaskInput } from "@/features/tasks/schema";
+import { taskSchema, type CreateTaskInput, type Task, type TaskFormValues } from "@/features/tasks/schema";
 import { errorMessage, request } from "@/lib/request";
 import * as z from "zod";
 
@@ -54,7 +54,7 @@ export async function deleteTask(id: number): Promise<void> {
     if (!response.ok) throw new Error(await errorMessage(response, "Gagal menghapus tugas"));
 }
 
-export async function updateTask(id: number, data: UpdateTaskInput): Promise<Task> {
+export async function updateTask(id: number, data: TaskFormValues): Promise<Task> {
     const response = await request(`${TASKS_URL}/${id}`, {
         method: 'PATCH',
         headers: {

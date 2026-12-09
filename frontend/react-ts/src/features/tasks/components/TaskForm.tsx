@@ -1,44 +1,44 @@
-import { Controller, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { createTaskSchema, taskSchema, type CreateTaskInput } from '@/features/tasks/schema';
-import { useCreateTask } from '@/features/tasks/hooks/useCreateTask';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 import Button from "@/components/ui/Button";
-import FormField from "@/components/ui/FormField";
-import Select from "@/components/ui/Select";
-import Input from "@/components/ui/Input";
-import { priorityLabels } from "@/features/tasks/constants";
 import DatePicker from "@/components/ui/DatePicker";
+import FormField from "@/components/ui/FormField";
+import Input from "@/components/ui/Input";
+import Select from "@/components/ui/Select";
+import Textarea from "@/components/ui/Textarea";
+import { priorityLabels } from "@/features/tasks/constants";
+import { taskFormSchema, taskSchema, type TaskFormValues } from "@/features/tasks/schema";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
-export default function TaskForm() {
+type TaskFormProps = {
+    defaultValues: TaskFormValues;
+    onSubmit: (data: TaskFormValues) => void;
+    submitLabel: string;
+    isPending: boolean;
+    error?: string | undefined;
+}
+
+export default function TaskForm({
+    defaultValues,
+    onSubmit,
+    submitLabel,
+    isPending,
+    error,
+}: TaskFormProps) {
     const {
         register,
         handleSubmit,
-        reset,
         control,
-        formState: { errors }
-    } = useForm<CreateTaskInput>({
-        resolver: zodResolver(createTaskSchema),
-        defaultValues: { title: "", completed: false, priority: "low", dueDate: "" },
+        formState: { errors },
+    } = useForm<TaskFormValues>({
+        resolver: zodResolver(taskFormSchema),
+        defaultValues,
     });
-
-    const { mutate, isPending } = useCreateTask()
-
-    const onSubmit = (data: CreateTaskInput) => {
-        mutate(data, {
-            onSuccess: () => {
-                reset();
-            }
-        });
-    };
 
     return (
         <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
-            <FormField
-                label="Judul"
-                error={errors.title?.message}
-            >
+            <FormField label="Judul" error={errors.title?.message}>
                 {(fieldProps) => (
                     <Input
                         type="text"
@@ -48,22 +48,15 @@ export default function TaskForm() {
                     />
                 )}
             </FormField>
-            <FormField
-                label="Prioritas"
-                error={errors.priority?.message}
-            >
+
+            <FormField label="Prioritas" error={errors.priority?.message}>
                 {(fieldProps) => (
-                    <Select
-                        {...fieldProps}
-                        {...register("priority")}
-                    >
-                        {priorityOptions.map((priority) => {
-                            return (
-                                <option key={priority} value={priority}>
-                                    {priorityLabels[priority]}
-                                </option>
-                            )
-                        })}
+                    <Select {...fieldProps} {...register("priority")}>
+                        {priorityOptions.map((priority) => (
+                            <option key={priority} value={priority}>
+                                {priorityLabels[priority]}
+                            </option>
+                        ))}
                     </Select>
                 )}
             </FormField>
@@ -76,8 +69,8 @@ export default function TaskForm() {
                         {(fieldProps) => (
                             <DatePicker
                                 {...fieldProps}
-                                value={field.value ?? ""}
                                 disablePast
+                                value={field.value ?? ""}
                                 onChange={field.onChange}
                             />
                         )}
@@ -85,13 +78,26 @@ export default function TaskForm() {
                 )}
             />
 
-            <Button
-                type="submit"
-                disabled={isPending}
-                className="self-start"
-            >
-                {isPending ? "Menambah..." : "Tambah"}
+            <FormField label="Catatan (opsional)" error={errors.description?.message}>
+                {(fieldProps) => (
+                    <Textarea
+                        rows={3}
+                        placeholder="Tambahkan catatan..."
+                        {...fieldProps}
+                        {...register("description")}
+                    />
+                )}
+            </FormField>
+
+            {error && (
+                <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-600">
+                    {error}
+                </p>
+            )}
+
+            <Button type="submit" disabled={isPending} className="self-start">
+                {isPending ? "Menyimpan..." : submitLabel}
             </Button>
         </form>
-    )
+    );
 }

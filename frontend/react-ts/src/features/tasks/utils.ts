@@ -12,7 +12,7 @@ export function isDueToday(task: Task): boolean {
     return task.dueDate === formatDate(new Date());
 }
 
-export function sortTask(tasks: Task[], sort: SortOption): Task[] {
+export function sortTasks(tasks: Task[], sort: SortOption): Task[] {
     const copy = [...tasks];
 
     switch (sort) {
