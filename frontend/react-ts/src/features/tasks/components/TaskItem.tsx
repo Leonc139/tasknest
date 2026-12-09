@@ -1,7 +1,8 @@
 import Badge from "@/components/ui/Badge";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
-import { displayDate, formatDate } from "@/lib/date";
+import { isOverdue } from "@/features/tasks/utils";
+import { displayDate } from "@/lib/date";
 import clsx from "clsx";
 import { Trash2 } from "lucide-react";
 import { Link } from "react-router";
@@ -16,10 +17,7 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
 
     const errorMessage = toggleError?.message;
 
-    const isOverdue =
-        task.dueDate !== null &&
-        !task.completed &&
-        task.dueDate < formatDate(new Date());
+    const overdue = isOverdue(task)
 
     return (
         <div>
@@ -40,8 +38,8 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                     </Link>
 
                     {task.dueDate && (
-                        <p className={clsx("text-sm", isOverdue ? "text-red-600" : "text-gray-500")}>
-                            {isOverdue && "Terlambat · "}
+                        <p className={clsx("text-sm", overdue ? "text-red-600" : "text-gray-500")}>
+                            {overdue && "Terlambat · "}
                             {displayDate(task.dueDate)}
                         </p>
                     )}

@@ -1,0 +1,30 @@
+import type { Task } from "@/features/tasks/schema";
+import { isDueToday, isOverdue } from "@/features/tasks/utils";
+import clsx from "clsx";
+
+type TaskSummaryProps = { tasks: Task[] }
+
+export default function TaskSummary({ tasks }: TaskSummaryProps) {
+    const todayCount = tasks.filter(isDueToday).length;
+    const overdueCount = tasks.filter(isOverdue).length;
+    const doneCount = tasks.filter((task) => task.completed).length;
+
+    const items = [
+        { label: "Hari ini", value: todayCount, highlight: false },
+        { label: "Terlambat", value: overdueCount, highlight: overdueCount > 0 },
+        { label: "Selesai", value: doneCount, highlight: false },
+    ]
+
+    return (
+        <div className="grid grid-cols-3 gap-3">
+            {items.map((item) => (
+                <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+                    <p className={clsx("text-2xl font-bold", item.highlight && "text-red-600")}>
+                        {item.value}
+                    </p>
+                    <p className="text-sm text-gray-500">{item.label}</p>
+                </div>
+            ))}
+        </div>
+    )
+}

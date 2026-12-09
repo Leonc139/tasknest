@@ -5,6 +5,7 @@ import LoadingState from "@/components/ui/LoadingState";
 import TaskFilter from "@/features/tasks/components/TaskFilter";
 import TaskForm from "@/features/tasks/components/TaskForm";
 import TaskItem from "@/features/tasks/components/TaskItem"
+import TaskSummary from "@/features/tasks/components/TaskSummary";
 import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
 import type { Task } from "@/features/tasks/schema";
@@ -39,6 +40,9 @@ function TaskListPage() {
                 <h1 className="text-3xl font-bold text-blue-600">Daftar Tugas</h1>
                 <p className="text-sm text-gray-500">{doneCount} dari {data.length} tugas selesai</p>
             </div>
+
+            <TaskSummary tasks={data} />
+
             <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                 <TaskForm />
             </div>
