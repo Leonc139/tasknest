@@ -10,6 +10,7 @@ import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
 import type { Task } from "@/features/tasks/schema";
 import { useTaskFilterStore } from "@/features/tasks/store";
+import { sortTask } from "@/features/tasks/utils";
 import { useState } from "react";
 
 function TaskListPage() {
@@ -19,13 +20,22 @@ function TaskListPage() {
     const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
 
     const priority = useTaskFilterStore((state) => state.priority);
+    const search = useTaskFilterStore((state) => state.search);
+    const sort = useTaskFilterStore((state) => state.sort);
 
     if (isPending) return <LoadingState />
 
     if (error && !data) return <ErrorState message={error.message} />
 
-    const filteredTasks = data.filter(
-        (task) => priority === "all" || task.priority === priority
+    const keyword = search.trim().toLowerCase();
+
+    const filteredTasks = sortTask(
+        data.filter(
+            (task) =>
+                (priority === "all" || task.priority === priority) &&
+                task.title.toLowerCase().includes(keyword)
+        ),
+        sort
     )
 
     let emptyMessage: string | null = null;
