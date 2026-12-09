@@ -4,7 +4,10 @@ export const taskSchema = z.object({
     id: z.number(),
     title: z.string().min(1),
     completed: z.boolean(),
-    priority: z.enum(["low", 'medium', "high"])
+    priority: z.enum(["low", 'medium', "high"]),
+
+    // regex: harus berbentuk 4 angka, strip, 2 angka, strip, 2 angka dan boleh null
+    dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal tidak valid").nullable().default(null)
 });
 
 export const registerSchema = z.object({

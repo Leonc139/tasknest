@@ -12,7 +12,8 @@ export async function initDb() {
             user_id INTEGER NOT NULL,
             title TEXT NOT NULL,
             completed INTEGER NOT NULL DEFAULT 0,
-            priority TEXT NOT null
+            priority TEXT NOT null,
+            due_date Text
         )
     `);
 
