@@ -6,3 +6,12 @@ export const request = async (url: string, options?: RequestInit): Promise<Respo
 
     }
 }
+
+export async function errorMessage(response: Response, fallback: string): Promise<string> {
+    try {
+        const body = await response.json();
+        return typeof body.message === "string" ? body.message : fallback;
+    } catch {
+        return fallback;
+    }
+}
