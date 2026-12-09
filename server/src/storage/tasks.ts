@@ -1,5 +1,4 @@
 import { CreateTaskInput, Task, taskSchema } from "../schema";
-import * as z from "zod";
 import db from "../db";
 
 function toTask(row: Record<string, unknown>): Task {
