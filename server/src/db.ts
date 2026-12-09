@@ -32,6 +32,14 @@ export async function initDb() {
             expires_at INTEGER NOT NULL
         )
     `);
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS login_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL,
+            attempted_at INTEGER NOT NULL
+        )
+    `);
 }
 
 export default db;

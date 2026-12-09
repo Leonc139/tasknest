@@ -3,6 +3,7 @@ import { loginSchema, registerSchema } from "../schema";
 import { findUserByEmail, insertUser, userExists } from "../storage/users";
 import { verifyPassword } from "../lib/password";
 import { createSession, deleteSession, findUserBySession } from "../storage/sessions";
+import { clearAttempts, countRecentAttempt, MAX_ATTEMPTS, recordFailedAttempt } from "../storage/loginAttempts";
 
 export function createAuthRouter() {
     const router = Router();
@@ -33,12 +34,22 @@ export function createAuthRouter() {
             return;
         }
 
-        const user = await findUserByEmail(result.data.email);
+        const { email, password } = result.data;
 
-        if (!user || !verifyPassword(result.data.password, user.password_hash)) {
-            res.status(401).json({ message: "Email atau password salah" })
+        if (await countRecentAttempt(email) >= MAX_ATTEMPTS) {
+            res.status(429).json({ message: "Terlalu banyak percobaan. Coba lagi dalam 15 menit" })
             return;
         }
+
+        const user = await findUserByEmail(email);
+
+        if (!user || !verifyPassword(password, user.password_hash)) {
+            await recordFailedAttempt(email);
+            res.status(401).json({ message: "Email atau password salah" });
+            return;
+        }
+
+        await clearAttempts(email);
 
         const session = await createSession(user.id);
 
@@ -60,7 +71,7 @@ export function createAuthRouter() {
         const sessionId = req.cookies.session_id;
 
         if (sessionId) {
-           await deleteSession(sessionId);
+            await deleteSession(sessionId);
         }
 
         res.clearCookie("session_id");
