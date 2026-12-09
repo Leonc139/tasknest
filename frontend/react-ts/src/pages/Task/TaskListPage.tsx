@@ -1,3 +1,4 @@
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
@@ -6,11 +7,15 @@ import TaskForm from "@/features/tasks/components/TaskForm";
 import TaskItem from "@/features/tasks/components/TaskItem"
 import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
+import type { Task } from "@/features/tasks/schema";
 import { useTaskFilterStore } from "@/features/tasks/store";
+import { useState } from "react";
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
-    const { mutate: deleteTask, error: deleteError } = useDeleteTask();
+    const { mutate: deleteTask, isPending: deletePending, error: deleteError } = useDeleteTask();
+
+    const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
 
     const priority = useTaskFilterStore((state) => state.priority);
 
@@ -48,11 +53,24 @@ function TaskListPage() {
                 <ul className="space-y-2">
                     {filteredTasks.map((task) => (
                         <li key={task.id}>
-                            <TaskItem task={task} onDelete={deleteTask} />
+                            <TaskItem task={task} onDelete={() => setTaskToDelete(task)} />
                         </li>
                     ))}
                 </ul>
             )}
+
+            <ConfirmDialog
+                open={taskToDelete !== null}
+                title="Hapus tugas?"
+                description={`"${taskToDelete?.title ?? ""}" akan dihapus permanen.`}
+                isPending={deletePending}
+                onCancel={() => setTaskToDelete(null)}
+                onConfirm={() => {
+                    if (!taskToDelete) return;
+                    deleteTask(taskToDelete.id);
+                    setTaskToDelete(null);
+                }}
+            />
         </section>
     )
 }
