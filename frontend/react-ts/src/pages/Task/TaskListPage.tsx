@@ -30,6 +30,7 @@ function TaskListPage() {
     const priority = useTaskFilterStore((state) => state.priority);
     const search = useTaskFilterStore((state) => state.search);
     const sort = useTaskFilterStore((state) => state.sort);
+    const status = useTaskFilterStore((state) => state.status);
 
     if (isPending) return <LoadingState />
 
@@ -40,6 +41,9 @@ function TaskListPage() {
     const filteredTasks = sortTasks(
         data.filter(
             (task) =>
+                (status === "all" ||
+                    (status === "active" && !task.completed) ||
+                    (status === "done" && task.completed)) &&
                 (priority === "all" || task.priority === priority) &&
                 task.title.toLowerCase().includes(keyword)
         ),
@@ -50,15 +54,10 @@ function TaskListPage() {
     if (data.length === 0) emptyMessage = "Belum ada tugas. Tambahkan yang pertama di atas!";
     else if (filteredTasks.length === 0) emptyMessage = "Tidak ada hasil filter";
 
-    const doneCount = data.filter((task) => task.completed).length;
-
     return (
         <section className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-                <div>
-                    <h1 className="text-3xl font-bold text-blue-600">Daftar Tugas</h1>
-                    <p className="text-sm text-gray-500">{doneCount} dari {data.length} tugas selesai</p>
-                </div>
+                <h1 className="text-3xl font-bold text-blue-600">Daftar Tugas</h1>
                 <Button
                     onClick={() => { resetCreate(); setIsAddOpen(true); }}
                     className="flex shrink-0 items-center gap-2"
@@ -70,7 +69,7 @@ function TaskListPage() {
 
             <TaskSummary tasks={data} />
 
-            <TaskFilter />
+            <TaskFilter shown={filteredTasks.length} total={data.length} />
 
             {deleteError && <p role="alert" className="text-sm text-red-600">{deleteError.message}</p>}
 

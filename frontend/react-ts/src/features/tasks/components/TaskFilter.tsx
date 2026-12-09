@@ -1,4 +1,5 @@
-import Button from "@/components/ui/Button";
+import clsx from "clsx";
+import { RotateCcw, Search, X } from "lucide-react";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import { priorityLabels } from "@/features/tasks/constants";
@@ -7,78 +8,125 @@ import {
     useTaskFilterStore,
     type PriorityFilter,
     type SortOption,
+    type StatusFilter,
 } from "@/features/tasks/store";
-import { Search, X } from "lucide-react";
 
-const filterOptions: PriorityFilter[] = [
-    "all",
-    ...taskSchema.shape.priority.options,
+const priorityOptions = taskSchema.shape.priority.options;
+
+const statusOptions: { value: StatusFilter; label: string }[] = [
+    { value: "all", label: "Semua" },
+    { value: "active", label: "Belum selesai" },
+    { value: "done", label: "Selesai" },
 ];
 
-export default function TaskFilter() {
+type TaskFilterProps = {
+    shown: number;
+    total: number;
+}
+
+export default function TaskFilter({ shown, total }: TaskFilterProps) {
+    const status = useTaskFilterStore((state) => state.status);
+    const setStatus = useTaskFilterStore((state) => state.setStatus);
     const priority = useTaskFilterStore((state) => state.priority);
     const setPriority = useTaskFilterStore((state) => state.setPriority);
     const search = useTaskFilterStore((state) => state.search);
     const setSearch = useTaskFilterStore((state) => state.setSearch);
     const sort = useTaskFilterStore((state) => state.sort);
     const setSort = useTaskFilterStore((state) => state.setSort);
+    const resetFilters = useTaskFilterStore((state) => state.resetFilters);
+
+    const isFiltering =
+        status !== "all" || priority !== "all" || sort !== "newest" || search !== "";
 
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex flex-col gap-2 sm:flex-row">
-                <div className="relative flex-1">
-                    <Search
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400"
-                    />
-                    <Input
-                        type="text"
-                        aria-label="Cari tugas"
-                        placeholder="Cari tugas..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        className="pr-9 pl-9"
-                    />
-                    {search && (
-                        <button
-                            type="button"
-                            aria-label="Hapus pencarian"
-                            onClick={() => setSearch("")}
-                            className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
-                        >
-                            <X aria-hidden="true" className="size-4" />
-                        </button>
-                    )}
-                </div>
-
-                <div className="sm:w-56">
-                    <Select
-                        aria-label="Urutkan tugas"
-                        value={sort}
-                        onChange={(e) => setSort(e.target.value as SortOption)}
+            <div className="relative">
+                <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400"
+                />
+                <Input
+                    type="text"
+                    aria-label="Cari tugas"
+                    placeholder="Cari tugas..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="pr-9 pl-9"
+                />
+                {search && (
+                    <button
+                        type="button"
+                        aria-label="Hapus pencarian"
+                        onClick={() => setSearch("")}
+                        className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
                     >
-                        <option value="newest">Terbaru</option>
-                        <option value="dueDate">Tenggat terdekat</option>
-                        <option value="priority">Prioritas tertinggi</option>
-                    </Select>
-                </div>
+                        <X aria-hidden="true" className="size-4" />
+                    </button>
+                )}
             </div>
 
-            <div className="flex flex-wrap gap-2">
-                {filterOptions.map((option) => {
-                    const condition = option === priority;
+            <div className="grid grid-cols-3 gap-1 rounded-lg bg-gray-100 p-1">
+                {statusOptions.map((option) => {
+                    const active = option.value === status;
 
                     return (
-                        <Button
-                            key={option}
-                            aria-pressed={condition}
-                            variant={condition ? "primary" : "secondary"}
-                            onClick={() => setPriority(option)}
+                        <button
+                            key={option.value}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setStatus(option.value)}
+                            className={clsx(
+                                "cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition",
+                                active
+                                    ? "bg-white text-blue-600 shadow-sm"
+                                    : "text-gray-500 hover:text-gray-700",
+                            )}
                         >
-                            {option === "all" ? "Semua" : priorityLabels[option]}
-                        </Button>
+                            {option.label}
+                        </button>
                     );
                 })}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+                <Select
+                    aria-label="Filter prioritas"
+                    value={priority}
+                    onChange={(e) => setPriority(e.target.value as PriorityFilter)}
+                >
+                    <option value="all">Semua prioritas</option>
+                    {priorityOptions.map((option) => (
+                        <option key={option} value={option}>
+                            {priorityLabels[option]}
+                        </option>
+                    ))}
+                </Select>
+
+                <Select
+                    aria-label="Urutkan tugas"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as SortOption)}
+                >
+                    <option value="newest">Terbaru</option>
+                    <option value="dueDate">Tenggat terdekat</option>
+                    <option value="priority">Prioritas tertinggi</option>
+                </Select>
+            </div>
+
+            <div className="flex items-center justify-between text-sm text-gray-500">
+                <p>Menampilkan {shown} dari {total} tugas</p>
+                <button
+                    type="button"
+                    onClick={resetFilters}
+                    tabIndex={isFiltering ? 0 : -1}
+                    className={clsx(
+                        "flex cursor-pointer items-center gap-1 hover:text-blue-600",
+                        !isFiltering && "invisible",
+                    )}
+                >
+                    <RotateCcw aria-hidden="true" className="size-4" />
+                    Reset
+                </button>
             </div>
         </div>
     );
