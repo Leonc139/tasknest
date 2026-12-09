@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { taskSchema, updateTaskSchema, type Task, type UpdateTaskInput } from '@/features/tasks/schema';
 import Button from "@/components/ui/Button";
@@ -7,6 +7,7 @@ import { useUpdateTask } from "@/features/tasks/hooks/useUpdateTask";
 import Select from "@/components/ui/Select";
 import Input from "@/components/ui/Input";
 import { priorityLabels } from "@/features/tasks/constants";
+import DatePicker from "@/components/ui/DatePicker";
 
 type TaskEditFormProps = { task: Task }
 
@@ -15,11 +16,12 @@ const priorityOptions = taskSchema.shape.priority.options;
 export default function TaskEditForm({ task }: TaskEditFormProps) {
     const {
         register,
+        control,
         handleSubmit,
         formState: { errors }
     } = useForm<UpdateTaskInput>({
         resolver: zodResolver(updateTaskSchema),
-        defaultValues: { title: task.title, priority: task.priority },
+        defaultValues: { title: task.title, priority: task.priority, dueDate: task.dueDate },
     });
 
     const { mutate, isPending, isSuccess, error } = useUpdateTask()
@@ -62,6 +64,23 @@ export default function TaskEditForm({ task }: TaskEditFormProps) {
                     </Select>
                 )}
             </FormField>
+
+            <Controller
+                control={control}
+                name="dueDate"
+                render={({ field }) => (
+                    <FormField label="Tenggat (opsional)" error={errors.dueDate?.message}>
+                        {(fieldProps) => (
+                            <DatePicker
+                                {...fieldProps}
+                                value={field.value ?? ""}
+                                disablePast
+                                onChange={field.onChange}
+                            />
+                        )}
+                    </FormField>
+                )}
+            />
 
             {error && (
                 <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-600">

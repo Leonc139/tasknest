@@ -1,6 +1,7 @@
 import Badge from "@/components/ui/Badge";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
+import { displayDate, formatDate } from "@/lib/date";
 import clsx from "clsx";
 import { Trash2 } from "lucide-react";
 import { Link } from "react-router";
@@ -15,6 +16,11 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
 
     const errorMessage = toggleError?.message;
 
+    const isOverdue =
+        task.dueDate !== null &&
+        !task.completed &&
+        task.dueDate < formatDate(new Date());
+
     return (
         <div>
             <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:border-blue-300">
@@ -25,12 +31,22 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                     onChange={() => mutate({ id: task.id, completed: !task.completed })}
                     className="size-5 cursor-pointer accent-blue-600"
                 />
-                <Link
-                    to={`/tasks/${task.id}`}
-                    className={clsx("min-w-0 flex-1 wrap-anywhere", task.completed && 'line-through text-gray-400')}
-                >
-                    {task.title}
-                </Link>
+                <div className="min-w-0 flex-1">
+                    <Link
+                        to={`/tasks/${task.id}`}
+                        className={clsx("wrap-anywhere", task.completed && 'line-through text-gray-400')}
+                    >
+                        {task.title}
+                    </Link>
+
+                    {task.dueDate && (
+                        <p className={clsx("text-sm", isOverdue ? "text-red-600" : "text-gray-500")}>
+                            {isOverdue && "Terlambat · "}
+                            {displayDate(task.dueDate)}
+                        </p>
+                    )}
+                </div>
+
                 <Badge priority={task.priority} />
 
                 <button

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+.rdp-root {
+  --rdp-accent-color: #2563eb;
+  --rdp-accent-background-color: #dbeafe;
+}
+
 @supports (appearance: base-select) {
   .custom-select,
   .custom-select::picker(select) {

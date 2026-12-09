@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { createTaskSchema, taskSchema, type CreateTaskInput } from '@/features/tasks/schema';
 import { useCreateTask } from '@/features/tasks/hooks/useCreateTask';
@@ -7,6 +7,7 @@ import FormField from "@/components/ui/FormField";
 import Select from "@/components/ui/Select";
 import Input from "@/components/ui/Input";
 import { priorityLabels } from "@/features/tasks/constants";
+import DatePicker from "@/components/ui/DatePicker";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -15,10 +16,11 @@ export default function TaskForm() {
         register,
         handleSubmit,
         reset,
+        control,
         formState: { errors }
     } = useForm<CreateTaskInput>({
         resolver: zodResolver(createTaskSchema),
-        defaultValues: { title: "", completed: false, priority: "low" },
+        defaultValues: { title: "", completed: false, priority: "low", dueDate: "" },
     });
 
     const { mutate, isPending } = useCreateTask()
@@ -65,6 +67,24 @@ export default function TaskForm() {
                     </Select>
                 )}
             </FormField>
+
+            <Controller
+                control={control}
+                name="dueDate"
+                render={({ field }) => (
+                    <FormField label="Tenggat (opsional)" error={errors.dueDate?.message}>
+                        {(fieldProps) => (
+                            <DatePicker
+                                {...fieldProps}
+                                value={field.value ?? ""}
+                                disablePast
+                                onChange={field.onChange}
+                            />
+                        )}
+                    </FormField>
+                )}
+            />
+
             <Button
                 type="submit"
                 disabled={isPending}
