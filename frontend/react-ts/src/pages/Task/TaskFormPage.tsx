@@ -8,7 +8,7 @@ import type { TaskFormValues } from "@/features/tasks/schema";
 import { CircleArrowLeft } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 
-const emptyValues: TaskFormValues = { title: "", priority: "low", dueDate: "", description: "" };
+const emptyValues: TaskFormValues = { title: "", priority: "low", dueDate: "", description: "", categoryId: null };
 
 function TaskFormPage() {
     const { id } = useParams();
@@ -26,7 +26,7 @@ function TaskFormPage() {
     if (isEdit && !task) return <p>Task tidak ditemukan</p>
 
     const defaultValues: TaskFormValues = task
-        ? { title: task.title, priority: task.priority, dueDate: task.dueDate ?? "", description: task.description ?? "" } : emptyValues;
+        ? { title: task.title, priority: task.priority, dueDate: task.dueDate ?? "", description: task.description ?? "", categoryId: task.categoryId } : emptyValues;
 
     const handleSubmit = (values: TaskFormValues) => {
         if (task) {

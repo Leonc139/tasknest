@@ -4,6 +4,7 @@ import createTasksRouter from "./routes/tasks";
 import { createAuthRouter } from "./routes/auth";
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware/requireAuth";
+import createCategoriesRouter from "./routes/categories";
 
 const app = express();
 
@@ -14,8 +15,10 @@ app.use(cors({
 }));
 app.use(cookieParser());
 
-app.use("/api/tasks", requireAuth, createTasksRouter())
 app.use("/api/auth", createAuthRouter())
+app.use("/api/tasks", requireAuth, createTasksRouter())
+app.use("/api/categories", requireAuth, createCategoriesRouter())
+
 app.use("/api", (_req, res) => {
     res.status(404).json({ message: "Alamat tidak ditemukan" })
 })

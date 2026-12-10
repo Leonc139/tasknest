@@ -8,7 +8,8 @@ function toTask(row: Record<string, unknown>): Task {
         completed: row.completed === 1,
         priority: row.priority,
         dueDate: row.due_date,
-        description: row.description
+        description: row.description,
+        categoryId: row.category_id
     })
 }
 
@@ -24,8 +25,8 @@ export async function listTasks(userId: number): Promise<Task[]> {
 
 export async function insertTask(data: CreateTaskInput, userId: number): Promise<Task> {
     const result = await db.execute({
-        sql: "INSERT INTO tasks (user_id, title, completed, priority, due_date, description) VALUES (?, ?, ?, ?, ?, ?)",
-        args: [userId, data.title, data.completed ? 1 : 0, data.priority, data.dueDate, data.description],
+        sql: "INSERT INTO tasks (user_id, title, completed, priority, due_date, description, category_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        args: [userId, data.title, data.completed ? 1 : 0, data.priority, data.dueDate, data.description, data.categoryId],
     });
 
     return { id: Number(result.lastInsertRowid), ...data }
@@ -43,8 +44,8 @@ export async function updateTask(id: number, data: Partial<CreateTaskInput>, use
     const updated: Task = { ...current, ...data };
 
     await db.execute({
-        sql: "UPDATE tasks SET title = ?, completed = ?, priority = ?, due_date = ?, description = ? WHERE id = ? AND user_id = ?",
-        args: [updated.title, updated.completed ? 1 : 0, updated.priority, updated.dueDate, updated.description, id, userId],
+        sql: "UPDATE tasks SET title = ?, completed = ?, priority = ?, due_date = ?, description = ?, category_id = ? WHERE id = ? AND user_id = ?",
+        args: [updated.title, updated.completed ? 1 : 0, updated.priority, updated.dueDate, updated.description, updated.categoryId, id, userId],
     });
 
     return updated

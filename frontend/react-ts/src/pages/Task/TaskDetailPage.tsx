@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { CalendarDays, CircleArrowLeft, Pencil } from "lucide-react";
+import { CalendarDays, CircleArrowLeft, CircleCheck, Pencil } from "lucide-react";
 import clsx from "clsx";
 import Badge from "@/components/ui/Badge";
 import ErrorState from "@/components/ui/ErrorState";
@@ -8,6 +8,7 @@ import { useTasks } from "@/features/tasks/hooks/useTasks";
 import { isOverdue } from "@/features/tasks/utils";
 import { displayDate } from "@/lib/date";
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
+import CategoryBadge from "@/features/categories/components/CategoryBadge";
 
 function TaskDetailPage() {
     const { id } = useParams();
@@ -31,38 +32,75 @@ function TaskDetailPage() {
                 Kembali ke daftar
             </Link>
 
-            <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                <div className="flex items-start justify-between gap-3">
-                    <h1 className={clsx("text-2xl font-bold wrap-anywhere", task.completed && "text-gray-400 line-through")}>
-                        {task.title}
-                    </h1>
+            <article className="rounded-xl border border-gray-200 bg-white shadow-sm">
+                {/* Kepala: judul, status, tombol ubah */}
+                <div className="flex items-start justify-between gap-3 p-4 sm:p-5">
+                    <div className="min-w-0">
+                        <h1 className={clsx("text-xl font-bold wrap-anywhere sm:text-2xl", task.completed && "text-gray-400 line-through")}>
+                            {task.title}
+                        </h1>
+                        <p className={clsx(
+                            "mt-1 flex items-center gap-1.5 text-sm",
+                            task.completed ? "text-green-600" : "text-gray-500",
+                        )}>
+                            {task.completed && <CircleCheck aria-hidden="true" className="size-4" />}
+                            {task.completed ? "Selesai" : "Belum selesai"}
+                        </p>
+                    </div>
                     <Link
                         to={`/tasks/${task.id}/edit`}
                         aria-label="Ubah tugas"
                         className={buttonClasses("secondary", "flex shrink-0 items-center gap-2")}
                     >
                         <Pencil aria-hidden="true" className="size-4" />
-                        Ubah
+                        <span className="hidden sm:inline">Ubah</span>
                     </Link>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <Badge priority={task.priority} />
-                    {task.dueDate && (
-                        <span className={clsx("flex items-center gap-1", overdue ? "text-red-600" : "text-gray-500")}>
-                            <CalendarDays aria-hidden="true" className="size-4" />
-                            {overdue && "Terlambat · "}
-                            {displayDate(task.dueDate)}
-                        </span>
+                {/* Info: prioritas, tenggat, kategori */}
+                <dl className="grid gap-4 border-t border-gray-100 p-4 sm:grid-cols-3 sm:p-5">
+                    <div>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">Prioritas</dt>
+                        <dd className="mt-1"><Badge priority={task.priority} /></dd>
+                    </div>
+
+                    <div>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">Tenggat</dt>
+                        <dd className="mt-1 text-sm">
+                            {task.dueDate ? (
+                                <span className={clsx("flex items-center gap-1", overdue ? "text-red-600" : "text-gray-700")}>
+                                    <CalendarDays aria-hidden="true" className="size-4" />
+                                    {overdue && "Terlambat · "}
+                                    {displayDate(task.dueDate)}
+                                </span>
+                            ) : (
+                                <span className="text-gray-400">-</span>
+                            )}
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">Kategori</dt>
+                        <dd className="mt-1">
+                            {task.categoryId === null
+                                ? <span className="text-sm text-gray-400">-</span>
+                                : <CategoryBadge categoryId={task.categoryId} />}
+                        </dd>
+                    </div>
+                </dl>
+
+                {/* Catatan */}
+                <div className="border-t border-gray-100 p-4 sm:p-5">
+                    <h2 className="text-xs font-medium uppercase tracking-wide text-gray-400">Catatan</h2>
+                    {task.description ? (
+                        <p className="mt-2 whitespace-pre-wrap rounded-lg bg-gray-50 p-3 text-gray-700 wrap-anywhere">
+                            {task.description}
+                        </p>
+                    ) : (
+                        <p className="mt-2 text-sm text-gray-400">Tidak ada catatan.</p>
                     )}
                 </div>
-
-                {task.description ? (
-                    <p className="whitespace-pre-wrap text-gray-700 wrap-anywhere">{task.description}</p>
-                ) : (
-                    <p className="text-sm text-gray-400">Tidak ada catatan.</p>
-                )}
-            </div>
+            </article>
         </div>
     );
 }

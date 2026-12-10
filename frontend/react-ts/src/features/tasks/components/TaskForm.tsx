@@ -8,6 +8,7 @@ import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import { priorityLabels } from "@/features/tasks/constants";
 import { taskFormSchema, taskSchema, type TaskFormValues } from "@/features/tasks/schema";
+import CategoryField from "@/features/categories/components/CategoryField";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -60,6 +61,22 @@ export default function TaskForm({
                     </Select>
                 )}
             </FormField>
+
+            <Controller
+                control={control}
+                name="categoryId"
+                render={({ field }) => (
+                    <FormField label="Kategori (opsional)" error={errors.categoryId?.message}>
+                        {(fieldProps) => (
+                            <CategoryField
+                                {...fieldProps}
+                                value={field.value}
+                                onChange={field.onChange}
+                            />
+                        )}
+                    </FormField>
+                )}
+            />
 
             <Controller
                 control={control}

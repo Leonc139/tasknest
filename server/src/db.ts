@@ -14,7 +14,8 @@ export async function initDb() {
             completed INTEGER NOT NULL DEFAULT 0,
             priority TEXT NOT NULL,
             due_date TEXT,
-            description TEXT
+            description TEXT,
+            category_id INTEGER
         )
     `);
 
@@ -42,6 +43,16 @@ export async function initDb() {
             attempted_at INTEGER NOT NULL
         )
     `);
+
+    // hint: UNIQUE (user_id, name COLLATE NOCASE) = Satu pengguna tidak boleh punya dua kategori bernama sama
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS categories (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            name TEXT NOT NULL,
+            UNIQUE (user_id, name COLLATE NOCASE)
+        )    
+    `)
 }
 
 export default db;

@@ -1,4 +1,5 @@
 import Badge from "@/components/ui/Badge";
+import CategoryBadge from "@/features/categories/components/CategoryBadge";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
 import { isOverdue } from "@/features/tasks/utils";
@@ -40,12 +41,16 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                             {task.title}
                         </span>
 
-                        {task.dueDate && (
-                            <p className={clsx("text-xs sm:text-sm", overdue ? "text-red-600" : "text-gray-500")}>
-                                {overdue && "Terlambat · "}
-                                {displayDate(task.dueDate)}
-                            </p>
-                        )}
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            {task.dueDate && (
+                                <p className={clsx("text-xs sm:text-sm", overdue ? "text-red-600" : "text-gray-500")}>
+                                    {overdue && "Terlambat · "}
+                                    {displayDate(task.dueDate)}
+                                </p>
+                            )}
+
+                            <CategoryBadge categoryId={task.categoryId} />
+                        </div>
                     </div>
 
                     <Badge priority={task.priority} />

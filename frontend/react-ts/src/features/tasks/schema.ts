@@ -16,7 +16,8 @@ export const taskSchema = z.object({
     completed: z.boolean(),
     priority: z.enum(["low", "medium", "high"]),
     dueDate: dueDateSchema,
-    description: descriptionSchema
+    description: descriptionSchema,
+    categoryId: z.number().int().nullable()
 });
 
 export const taskFormSchema = taskSchema.pick({
@@ -24,6 +25,7 @@ export const taskFormSchema = taskSchema.pick({
     priority: true,
     dueDate: true,
     description: true,
+    categoryId: true
 })
 
 export type Task = z.infer<typeof taskSchema>;
