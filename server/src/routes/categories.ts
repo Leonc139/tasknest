@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createCategory, listCategories } from "../storage/categories";
+import { categoryNameTaken, createCategory, deleteCategory, listCategories, updateCategory } from "../storage/categories";
 import { createCategorySchema } from "../schema";
 
 export default function createCategoriesRouter() {
@@ -22,6 +22,47 @@ export default function createCategoriesRouter() {
 
         res.status(201).json(newCategories)
     });
+
+    router.delete("/:id", async (req, res) => {
+        const categoryId = Number(req.params.id);
+
+        const removed = await deleteCategory(categoryId, res.locals.userId);
+
+        if (!removed) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
+
+        res.status(204).send();
+    });
+
+    router.patch("/:id", async (req, res) => {
+        const categoryId = Number(req.params.id);
+
+        const result = createCategorySchema.safeParse(req.body)
+        if (!result.success) {
+            const message = result.error.issues[0]?.message ?? "Data tidak valid";
+            res.status(400).json({ message });
+            return;
+        }
+
+        // 1) nama sudah dipakai kategori LAIN milik pengguna ini?
+        if (await categoryNameTaken(res.locals.userId, result.data.name, categoryId)) {
+            res.status(409).json({ message: "Kategori sudah ada" });
+            return;
+        }
+
+        // 2) simpan; undefined berarti kategori bukan milik pengguna ini atau tidak ada
+        const category = await updateCategory(categoryId, res.locals.userId, result.data.name);
+        if (!category) {
+            res.status(404).json({ message: "Data tidak ditemukan" });
+            return;
+        }
+
+        // 3) kirim kategori yang sudah diubah
+        res.status(200).json(category);
+    });
+
 
     return router;
 }

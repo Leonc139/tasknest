@@ -11,6 +11,7 @@ import {
     type StatusFilter,
 } from "@/features/tasks/store";
 import { useCategories } from "@/features/categories/hooks/useCategories";
+import { Link } from "react-router";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -94,20 +95,25 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
             </div>
 
             {categories.length > 0 && (
-                <Select
-                    aria-label="Filter kategori"
-                    value={String(category)}
-                    onChange={(e) => {
-                        const value = e.target.value;
-                        setCategory(value === "all" || value === "none" ? value : Number(value));
-                    }}
-                >
-                    <option value="all">Semua kategori</option>
-                    <option value="none">Tanpa kategori</option>
-                    {categories.map((item) => (
-                        <option key={item.id} value={item.id}>{item.name}</option>
-                    ))}
-                </Select>
+                <div className="flex flex-col gap-1">
+                    <Select
+                        aria-label="Filter kategori"
+                        value={String(category)}
+                        onChange={(e) => {
+                            const value = e.target.value;
+                            setCategory(value === "all" || value === "none" ? value : Number(value));
+                        }}
+                    >
+                        <option value="all">Semua kategori</option>
+                        <option value="none">Tanpa kategori</option>
+                        {categories.map((item) => (
+                            <option key={item.id} value={item.id}>{item.name}</option>
+                        ))}
+                    </Select>
+                    <Link to="/categories" className="self-end text-sm text-gray-500 hover:text-blue-600">
+                        Kelola kategori
+                    </Link>
+                </div>
             )}
 
             <div className="grid grid-cols-2 gap-2">

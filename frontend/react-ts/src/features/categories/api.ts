@@ -29,3 +29,27 @@ export async function createCategory(input: CategoryFormValues): Promise<Categor
 
     return categorySchema.parse(data);
 }
+
+export async function deleteCategory(id: number): Promise<void> {
+    const response = await request(`${CATEGORIES_URL}/${id}`, {
+        method: 'DELETE',
+    });
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal menghapus kategori"));
+}
+
+export async function updateCategory(id: number, data: CategoryFormValues): Promise<Category> {
+    const response = await request(`${CATEGORIES_URL}/${id}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+    });
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal mengubah kategori"));
+
+    const updatedCategory = await response.json();
+
+    return categorySchema.parse(updatedCategory);
+}

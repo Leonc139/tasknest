@@ -1,8 +1,9 @@
 import GuestRoute from "@/components/GuestRoute"
 import Layout from "@/components/Layout"
 import ProtectedRoute from "@/components/ProtectedRoute"
-import LoginPage from "@/pages/auth/LoginPage"
-import RegisterPage from "@/pages/auth/RegisterPage"
+import LoginPage from "@/pages/Auth/LoginPage"
+import RegisterPage from "@/pages/Auth/RegisterPage"
+import CategoriesPage from "@/pages/Category/CategoriesPage"
 import NotFoundPage from "@/pages/NotFoundPage"
 import TaskDetailPage from "@/pages/Task/TaskDetailPage"
 import TaskFormPage from "@/pages/Task/TaskFormPage"
@@ -25,6 +26,7 @@ function App() {
           <Route path="/tasks/new" element={<TaskFormPage />} />
           <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
           <Route path="/tasks/:id" element={<TaskDetailPage />} />
+          <Route path="/categories" element={<CategoriesPage />} />
         </Route>
 
         {/* alamat tidak dikenal */}
