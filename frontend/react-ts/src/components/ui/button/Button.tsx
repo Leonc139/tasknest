@@ -1,7 +1,6 @@
 import { buttonClasses, type Variant } from "@/components/ui/button/buttonClasses";
 import type { ComponentProps } from "react";
 
-
 type ButtonProps = ComponentProps<"button"> & {
     variant?: Variant;
 }

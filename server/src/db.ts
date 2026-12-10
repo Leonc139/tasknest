@@ -44,7 +44,7 @@ export async function initDb() {
         )
     `);
 
-    // hint: UNIQUE (user_id, name COLLATE NOCASE) = Satu pengguna tidak boleh punya dua kategori bernama sama
+    // satu pengguna tidak boleh punya dua kategori bernama sama (huruf besar/kecil dianggap sama)
     await db.execute(`
         CREATE TABLE IF NOT EXISTS categories (
             id INTEGER PRIMARY KEY AUTOINCREMENT,

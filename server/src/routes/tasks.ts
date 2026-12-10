@@ -3,6 +3,12 @@ import { createTaskSchema } from "../schema";
 import { insertTask, listTasks, removeTask, updateTask } from "../storage/tasks";
 import { categoryBelongsToUser } from "../storage/categories";
 
+// kategori kosong (null atau tidak dikirim) selalu sah; kalau ada isinya, harus milik pengguna ini
+async function isCategoryAllowed(categoryId: number | null | undefined, userId: number): Promise<boolean> {
+    if (categoryId == null) return true;
+    return categoryBelongsToUser(categoryId, userId);
+}
+
 export default function createTasksRouter() {
     const router = Router();
 
@@ -19,7 +25,7 @@ export default function createTasksRouter() {
         }
 
         const categoryId = result.data.categoryId;
-        if (categoryId !== null && !(await categoryBelongsToUser(categoryId, res.locals.userId))) {
+        if (!(await isCategoryAllowed(categoryId, res.locals.userId))) {
             res.status(400).json({ message: "Kategori tidak valid" })
             return;
         }
@@ -52,7 +58,7 @@ export default function createTasksRouter() {
         }
 
         const categoryId = result.data.categoryId;
-        if (categoryId != null && !(await categoryBelongsToUser(categoryId, res.locals.userId))) {
+        if (!(await isCategoryAllowed(categoryId, res.locals.userId))) {
             res.status(400).json({ message: "Kategori tidak valid" })
             return;
         }

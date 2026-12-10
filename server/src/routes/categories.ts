@@ -18,9 +18,9 @@ export default function createCategoriesRouter() {
             return;
         }
 
-        const newCategories = await createCategory(res.locals.userId, result.data.name);
+        const category = await createCategory(res.locals.userId, result.data.name);
 
-        res.status(201).json(newCategories)
+        res.status(201).json(category)
     });
 
     router.delete("/:id", async (req, res) => {
@@ -62,7 +62,6 @@ export default function createCategoriesRouter() {
         // 3) kirim kategori yang sudah diubah
         res.status(200).json(category);
     });
-
 
     return router;
 }
