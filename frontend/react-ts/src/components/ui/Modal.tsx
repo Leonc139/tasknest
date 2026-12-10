@@ -27,7 +27,7 @@ export default function Modal({ open, title, onClose, children }: ModalProps) {
                 // klik di area gelap (bukan di isi dialog) menutup dialog
                 if (event.target === event.currentTarget) onClose();
             }}
-            className="m-auto w-full max-w-md overflow-visible rounded-xl p-0 shadow-xl backdrop:bg-black/40"
+            className="m-auto w-[calc(100%-2rem)] max-w-md overflow-visible rounded-xl p-0 shadow-xl backdrop:bg-black/40"
         >
             <div className="p-6">
                 <div className="mb-4 flex items-center justify-between">

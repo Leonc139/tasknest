@@ -1,4 +1,4 @@
-import Button from "@/components/ui/Button";
+import Button from "@/components/ui/button/Button";
 import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
 import PasswordInput from "@/components/ui/PasswordInput";

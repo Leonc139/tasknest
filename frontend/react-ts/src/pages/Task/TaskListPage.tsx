@@ -1,31 +1,25 @@
-import Button from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/button/buttonClasses";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
-import Modal from "@/components/ui/Modal";
 import TaskFilter from "@/features/tasks/components/TaskFilter";
-import TaskForm from "@/features/tasks/components/TaskForm";
 import TaskItem from "@/features/tasks/components/TaskItem"
 import TaskSummary from "@/features/tasks/components/TaskSummary";
-import { useCreateTask } from "@/features/tasks/hooks/useCreateTask";
 import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
-import type { Task, TaskFormValues } from "@/features/tasks/schema";
+import type { Task } from "@/features/tasks/schema";
 import { useTaskFilterStore } from "@/features/tasks/store";
 import { sortTasks } from "@/features/tasks/utils";
 import { Plus } from "lucide-react";
 import { useState } from "react";
-
-const emptyValues: TaskFormValues = { title: "", priority: "low", dueDate: "", description: "" };
+import { Link } from "react-router";
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
     const { mutate: deleteTask, isPending: deletePending, error: deleteError } = useDeleteTask();
-    const { mutate: createTask, isPending: isCreating, error: createError, reset: resetCreate } = useCreateTask();
 
     const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
-    const [isAddOpen, setIsAddOpen] = useState(false);
 
     const priority = useTaskFilterStore((state) => state.priority);
     const search = useTaskFilterStore((state) => state.search);
@@ -58,16 +52,16 @@ function TaskListPage() {
         <section className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
                 <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl">Daftar Tugas</h1>
-                <Button
+                <Link
+                    to="/tasks/new"
                     aria-label="Tambah tugas"
-                    onClick={() => { resetCreate(); setIsAddOpen(true); }}
-                    className="flex shrink-0 items-center gap-2"
+                    className={buttonClasses("primary", "flex shrink-0 items-center gap-2")}
                 >
                     <Plus aria-hidden="true" className="size-4" />
                     <span>
                         Tambah<span className="hidden sm:inline"> tugas</span>
                     </span>
-                </Button>
+                </Link>
             </div>
 
             <TaskSummary tasks={data} />
@@ -100,18 +94,6 @@ function TaskListPage() {
                     setTaskToDelete(null);
                 }}
             />
-
-            <Modal open={isAddOpen} title="Tambah tugas" onClose={() => setIsAddOpen(false)}>
-                <TaskForm
-                    defaultValues={emptyValues}
-                    submitLabel="Tambah"
-                    isPending={isCreating}
-                    error={createError?.message}
-                    onSubmit={(data) =>
-                        createTask({ ...data, completed: false }, { onSuccess: () => setIsAddOpen(false) })
-                    }
-                />
-            </Modal>
         </section>
     )
 }

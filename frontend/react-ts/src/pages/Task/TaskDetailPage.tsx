@@ -1,25 +1,18 @@
-import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { CalendarDays, CircleArrowLeft, Pencil } from "lucide-react";
 import clsx from "clsx";
 import Badge from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
-import Modal from "@/components/ui/Modal";
-import TaskForm from "@/features/tasks/components/TaskForm";
 import { useTasks } from "@/features/tasks/hooks/useTasks";
-import { useUpdateTask } from "@/features/tasks/hooks/useUpdateTask";
 import { isOverdue } from "@/features/tasks/utils";
 import { displayDate } from "@/lib/date";
+import { buttonClasses } from "@/components/ui/button/buttonClasses";
 
 function TaskDetailPage() {
     const { id } = useParams();
 
-    const [isEditOpen, setIsEditOpen] = useState(false);
-
     const { data, isPending, error } = useTasks();
-    const { mutate, isPending: isSaving, error: saveError, reset: resetSave } = useUpdateTask();
 
     const task = data?.find((item) => item.id === Number(id));
 
@@ -43,14 +36,14 @@ function TaskDetailPage() {
                     <h1 className={clsx("text-2xl font-bold wrap-anywhere", task.completed && "text-gray-400 line-through")}>
                         {task.title}
                     </h1>
-                    <Button
-                        variant="secondary"
-                        onClick={() => { resetSave(); setIsEditOpen(true); }}
-                        className="flex shrink-0 items-center gap-2"
+                    <Link
+                        to={`/tasks/${task.id}/edit`}
+                        aria-label="Ubah tugas"
+                        className={buttonClasses("secondary", "flex shrink-0 items-center gap-2")}
                     >
                         <Pencil aria-hidden="true" className="size-4" />
                         Ubah
-                    </Button>
+                    </Link>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -70,23 +63,6 @@ function TaskDetailPage() {
                     <p className="text-sm text-gray-400">Tidak ada catatan.</p>
                 )}
             </div>
-
-            <Modal open={isEditOpen} title="Ubah tugas" onClose={() => setIsEditOpen(false)}>
-                <TaskForm
-                    defaultValues={{
-                        title: task.title,
-                        priority: task.priority,
-                        dueDate: task.dueDate ?? "",
-                        description: task.description ?? "",
-                    }}
-                    submitLabel="Simpan"
-                    isPending={isSaving}
-                    error={saveError?.message}
-                    onSubmit={(data) =>
-                        mutate({ id: task.id, data }, { onSuccess: () => setIsEditOpen(false) })
-                    }
-                />
-            </Modal>
         </div>
     );
 }

@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import Button from "@/components/ui/Button";
+import Button from "@/components/ui/button/Button";
 import DatePicker from "@/components/ui/DatePicker";
 import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
