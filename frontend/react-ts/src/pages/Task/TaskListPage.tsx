@@ -25,6 +25,7 @@ function TaskListPage() {
     const search = useTaskFilterStore((state) => state.search);
     const sort = useTaskFilterStore((state) => state.sort);
     const status = useTaskFilterStore((state) => state.status);
+    const category = useTaskFilterStore((state) => state.category);
 
     if (isPending) return <LoadingState />
 
@@ -38,6 +39,8 @@ function TaskListPage() {
                 (status === "all" ||
                     (status === "active" && !task.completed) ||
                     (status === "done" && task.completed)) &&
+                (category === "all" ||
+                    (category === "none" ? task.categoryId === null : task.categoryId === category)) &&
                 (priority === "all" || task.priority === priority) &&
                 task.title.toLowerCase().includes(keyword)
         ),

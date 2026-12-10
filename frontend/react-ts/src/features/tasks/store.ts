@@ -7,11 +7,14 @@ export type SortOption = "newest" | "dueDate" | "priority"
 
 export type StatusFilter = "all" | "active" | "done"
 
+export type CategoryFilter = number | "all" | "none";
+
 const initialFilters = {
     status: "all" as StatusFilter,
     priority: "all" as PriorityFilter,
     sort: "newest" as SortOption,
-    search: ""
+    search: "",
+    category: "all" as CategoryFilter
 }
 
 type TaskFilterState = {
@@ -23,6 +26,8 @@ type TaskFilterState = {
     setSearch: (search: string) => void,
     status: StatusFilter,
     setStatus: (status: StatusFilter) => void,
+    category: CategoryFilter,
+    setCategory: (category: CategoryFilter) => void,
     resetFilters: () => void,
 }
 
@@ -35,5 +40,7 @@ export const useTaskFilterStore = create<TaskFilterState>()((set) => ({
     setSearch: (search) => set({ search }),
     status: "all",
     setStatus: (status) => set({ status }),
+    category: "all",
+    setCategory: (category) => set({ category }),
     resetFilters: () => set(initialFilters),
 }))

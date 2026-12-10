@@ -10,6 +10,7 @@ import {
     type SortOption,
     type StatusFilter,
 } from "@/features/tasks/store";
+import { useCategories } from "@/features/categories/hooks/useCategories";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -33,10 +34,14 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
     const setSearch = useTaskFilterStore((state) => state.setSearch);
     const sort = useTaskFilterStore((state) => state.sort);
     const setSort = useTaskFilterStore((state) => state.setSort);
+    const category = useTaskFilterStore((state) => state.category);
+    const setCategory = useTaskFilterStore((state) => state.setCategory);
     const resetFilters = useTaskFilterStore((state) => state.resetFilters);
 
+    const { data: categories = [] } = useCategories();
+
     const isFiltering =
-        status !== "all" || priority !== "all" || sort !== "newest" || search !== "";
+        status !== "all" || priority !== "all" || sort !== "newest" || search !== "" || category !== "all";
 
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
@@ -87,6 +92,23 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                     );
                 })}
             </div>
+
+            {categories.length > 0 && (
+                <Select
+                    aria-label="Filter kategori"
+                    value={String(category)}
+                    onChange={(e) => {
+                        const value = e.target.value;
+                        setCategory(value === "all" || value === "none" ? value : Number(value));
+                    }}
+                >
+                    <option value="all">Semua kategori</option>
+                    <option value="none">Tanpa kategori</option>
+                    {categories.map((item) => (
+                        <option key={item.id} value={item.id}>{item.name}</option>
+                    ))}
+                </Select>
+            )}
 
             <div className="grid grid-cols-2 gap-2">
                 <Select
