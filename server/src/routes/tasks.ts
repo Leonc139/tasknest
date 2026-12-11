@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createTaskSchema } from "../schema";
-import { insertTask, listTasks, removeTask, updateTask } from "../storage/tasks";
+import { insertTask, listTasks, removeCompletedTasks, removeTask, updateTask } from "../storage/tasks";
 import { categoryBelongsToUser } from "../storage/categories";
 
 // kategori kosong (null atau tidak dikirim) selalu sah; kalau ada isinya, harus milik pengguna ini
@@ -33,6 +33,12 @@ export default function createTasksRouter() {
         const newTask = await insertTask(result.data, res.locals.userId);
 
         res.status(201).json(newTask)
+    });
+
+    router.delete("/completed", async (_req, res) => {
+        const deleted = await removeCompletedTasks(res.locals.userId);
+
+        res.json({ deleted })
     });
 
     router.delete("/:id", async (req, res) => {

@@ -69,3 +69,15 @@ export async function updateTask(id: number, data: TaskInput): Promise<Task> {
 
     return taskSchema.parse(updatedTask);
 }
+
+export async function deleteCompletedTasks(): Promise<number> {
+    const response = await request(`${TASKS_URL}/completed`, {
+        method: 'DELETE',
+    });
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal menghapus tugas selesai"));
+
+    const data = await response.json();
+
+    return z.object({ deleted: z.number() }).parse(data).deleted
+}

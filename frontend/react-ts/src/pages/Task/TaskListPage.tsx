@@ -1,21 +1,28 @@
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import { useToast } from "@/components/ui/toast/useToast";
 import UndoBar from "@/components/ui/UndoBar";
 import TaskFilter from "@/features/tasks/components/TaskFilter";
 import TaskItem from "@/features/tasks/components/TaskItem"
 import TaskSummary from "@/features/tasks/components/TaskSummary";
+import { useDeleteCompletedTasks } from "@/features/tasks/hooks/useDeleteCompletedTasks";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
 import { useUndoableDelete } from "@/features/tasks/hooks/useUndoableDelete";
 import { useTaskFilterStore } from "@/features/tasks/store";
 import { sortTasks } from "@/features/tasks/utils";
-import { Plus } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router";
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
     const { pendingTask, remove, undo } = useUndoableDelete();
+    const { toast } = useToast();
+    const { mutate: clearCompleted, isPending: isClearing } = useDeleteCompletedTasks();
+    const [confirmClear, setConfirmClear] = useState(false);
 
     const priority = useTaskFilterStore((state) => state.priority);
     const search = useTaskFilterStore((state) => state.search);
@@ -28,6 +35,7 @@ function TaskListPage() {
     if (error && !data) return <ErrorState message={error.message} />
 
     const tasks = data.filter((task) => task.id !== pendingTask?.id);
+    const doneCount = tasks.filter((task) => task.completed).length;
 
     const keyword = search.trim().toLowerCase();
 
@@ -69,6 +77,17 @@ function TaskListPage() {
 
             <TaskFilter shown={filteredTasks.length} total={tasks.length} />
 
+            {doneCount > 0 && !pendingTask && (
+                <button
+                    type="button"
+                    onClick={() => setConfirmClear(true)}
+                    className="flex cursor-pointer items-center gap-1 self-end text-sm text-gray-500 hover:text-red-600"
+                >
+                    <Trash2 aria-hidden="true" className="size-4" />
+                    Hapus yang selesai ({doneCount})
+                </button>
+            )}
+
             {emptyMessage ? (
                 <EmptyState message={emptyMessage} />
             ) : (
@@ -84,6 +103,27 @@ function TaskListPage() {
             {pendingTask && (
                 <UndoBar message={`"${pendingTask.title}" dihapus`} onUndo={undo} />
             )}
+
+            <ConfirmDialog
+                open={confirmClear}
+                title="Hapus semua tugas selesai?"
+                description={`${doneCount} tugas selesai akan dihapus permanen, termasuk yang sedang tidak tampil karena filter.`}
+                confirmLabel="Hapus semua"
+                isPending={isClearing}
+                onCancel={() => setConfirmClear(false)}
+                onConfirm={() =>
+                    clearCompleted(undefined, {
+                        onSuccess: (count) => {
+                            toast(`${count} tugas selesai dihapus`);
+                            setConfirmClear(false);
+                        },
+                        onError: (error) => {
+                            toast(error.message, "error");
+                            setConfirmClear(false);
+                        }
+                    })
+                }
+            />
         </section>
     )
 }

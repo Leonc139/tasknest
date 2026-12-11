@@ -60,3 +60,13 @@ export async function removeTask(id: number, userId: number): Promise<boolean> {
     return result.rowsAffected > 0;
 
 }
+
+export async function removeCompletedTasks(userId: number): Promise<number> {
+    const result = await db.execute({
+        sql: "DELETE FROM tasks WHERE completed = 1 AND user_id = ?",
+        args: [userId],
+    });
+
+    return result.rowsAffected;
+
+}

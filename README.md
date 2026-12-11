@@ -22,6 +22,7 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - Pemberitahuan singkat (*toast*) saat tugas atau kategori disimpan, diubah, dihapus, atau gagal diproses
 - Percobaan login yang gagal berulang dibatasi sementara
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
+- Hapus semua tugas yang selesai sekaligus, dengan konfirmasi
 
 ## Teknologi
 
