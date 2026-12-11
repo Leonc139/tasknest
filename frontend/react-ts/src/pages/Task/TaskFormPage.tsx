@@ -1,5 +1,6 @@
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import { useToast } from "@/components/ui/toast/useToast";
 import { useCreateCategory } from "@/features/categories/hooks/useCreateCategory";
 import TaskForm from "@/features/tasks/components/TaskForm";
 import { useCreateTask } from "@/features/tasks/hooks/useCreateTask";
@@ -15,6 +16,7 @@ function TaskFormPage() {
     const { id } = useParams();
     const isEdit = id !== undefined;
     const navigate = useNavigate();
+    const { toast } = useToast();
 
     const { data, isPending, error } = useTasks();
     const { mutate: createTask, isPending: isCreating, error: createError } = useCreateTask();
@@ -47,12 +49,22 @@ function TaskFormPage() {
         if (task) {
             updateTask(
                 { id: task.id, data },
-                { onSuccess: () => navigate(`/tasks/${task.id}`) }
+                {
+                    onSuccess: () => {
+                        toast("Tugas diperbarui");
+                        navigate(`/tasks/${task.id}`);
+                    }
+                }
             )
         } else {
             createTask(
                 { ...data, completed: false },
-                { onSuccess: () => navigate("/") }
+                {
+                    onSuccess: () => {
+                        toast("Tugas ditambahkan");
+                        navigate("/");
+                    }
+                }
             )
         }
     }

@@ -1,3 +1,4 @@
+import { useToast } from "@/components/ui/toast/useToast";
 import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import type { Task } from "@/features/tasks/schema";
 import { useEffect, useRef, useState } from "react";
@@ -5,7 +6,8 @@ import { useEffect, useRef, useState } from "react";
 const UNDO_DELAY = 5000;
 
 export function useUndoableDelete() {
-    const { mutate: deleteTask, error: deleteError } = useDeleteTask();
+    const { mutate: deleteTask } = useDeleteTask();
+    const { toast } = useToast();
 
     // untuk tampilan: tugas yang sedang menunggu dihapus
     const [pendingTask, setPendingTask] = useState<Task | null>(null);
@@ -27,7 +29,9 @@ export function useUndoableDelete() {
 
         pendingRef.current = null;
         setPendingTask(null);
-        deleteTask(task.id);
+        deleteTask(task.id, {
+            onError: (error) => toast(error.message, "error"),
+        });
     };
 
     const remove = (task: Task) => {
@@ -51,5 +55,5 @@ export function useUndoableDelete() {
         }
     }, [deleteTask]);
 
-    return { pendingTask, remove, undo, deleteError }
+    return { pendingTask, remove, undo }
 }

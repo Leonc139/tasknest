@@ -15,7 +15,7 @@ import { Link } from "react-router";
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
-    const { pendingTask, remove, undo, deleteError } = useUndoableDelete();
+    const { pendingTask, remove, undo } = useUndoableDelete();
 
     const priority = useTaskFilterStore((state) => state.priority);
     const search = useTaskFilterStore((state) => state.search);
@@ -68,8 +68,6 @@ function TaskListPage() {
             <TaskSummary tasks={tasks} />
 
             <TaskFilter shown={filteredTasks.length} total={tasks.length} />
-
-            {deleteError && <p role="alert" className="text-sm text-red-600">{deleteError.message}</p>}
 
             {emptyMessage ? (
                 <EmptyState message={emptyMessage} />

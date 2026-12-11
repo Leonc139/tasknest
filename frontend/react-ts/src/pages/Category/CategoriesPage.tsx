@@ -2,6 +2,7 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import { useToast } from "@/components/ui/toast/useToast";
 import CategoryItem from "@/features/categories/components/CategoryItem";
 import { useCategories } from "@/features/categories/hooks/useCategories";
 import { useDeleteCategory } from "@/features/categories/hooks/useDeleteCategory";
@@ -19,6 +20,7 @@ export default function CategoriesPage() {
         error: deleteError,
         reset: resetDelete
     } = useDeleteCategory();
+    const { toast } = useToast();
 
     const setCategoryFilter = useTaskFilterStore((state) => state.setCategory);
     const categoryFilter = useTaskFilterStore((state) => state.category);
@@ -74,6 +76,7 @@ export default function CategoriesPage() {
                             onSuccess: () => {
                                 // kalau filter sedang memilih kategori ini, kembalikan ke "semua"
                                 if (categoryFilter === categoryToDelete.id) setCategoryFilter("all");
+                                toast(`Kategori "${categoryToDelete.name}" dihapus`);
                                 setCategoryToDelete(null);
                             },
                         },

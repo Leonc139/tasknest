@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { CalendarDays, CircleArrowLeft, CircleCheck, Pencil } from "lucide-react";
+import { CalendarDays, CircleArrowLeft, CircleCheck, Clock, Pencil } from "lucide-react";
 import clsx from "clsx";
 import Badge from "@/components/ui/Badge";
 import ErrorState from "@/components/ui/ErrorState";
@@ -39,13 +39,25 @@ function TaskDetailPage() {
                         <h1 className={clsx("text-xl font-bold wrap-anywhere sm:text-2xl", task.completed && "text-gray-400 line-through")}>
                             {task.title}
                         </h1>
-                        <p className={clsx(
-                            "mt-1 flex items-center gap-1.5 text-sm",
-                            task.completed ? "text-green-600" : "text-gray-500",
-                        )}>
-                            {task.completed && <CircleCheck aria-hidden="true" className="size-4" />}
-                            {task.completed ? "Selesai" : "Belum selesai"}
-                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <span
+                                className={clsx(
+                                    "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium sm:text-sm",
+                                    task.completed ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600",
+                                )}
+                            >
+                                {task.completed
+                                    && <CircleCheck aria-hidden="true" className="size-3.5" />}
+                                {task.completed ? "Selesai" : "Belum selesai"}
+                            </span>
+
+                            {overdue && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-700 sm:text-sm">
+                                    <Clock aria-hidden="true" className="size-3.5" />
+                                    Terlambat
+                                </span>
+                            )}
+                        </div>
                     </div>
                     <Link
                         to={`/tasks/${task.id}/edit`}
@@ -61,16 +73,15 @@ function TaskDetailPage() {
                 <dl className="grid gap-4 border-t border-gray-100 p-4 sm:grid-cols-3 sm:p-5">
                     <div>
                         <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">Prioritas</dt>
-                        <dd className="mt-1"><Badge priority={task.priority} /></dd>
+                        <dd className="mt-1.5 flex min-h-7 items-center text-sm"><Badge priority={task.priority} /></dd>
                     </div>
 
                     <div>
                         <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">Tenggat</dt>
-                        <dd className="mt-1 text-sm">
+                        <dd className="mt-1.5 flex min-h-7 items-center text-sm">
                             {task.dueDate ? (
-                                <span className={clsx("flex items-center gap-1", overdue ? "text-red-600" : "text-gray-700")}>
+                                <span className={clsx("flex items-center gap-1.5", overdue ? "font-medium text-red-600" : "text-gray-700")}>
                                     <CalendarDays aria-hidden="true" className="size-4" />
-                                    {overdue && "Terlambat · "}
                                     {displayDate(task.dueDate)}
                                 </span>
                             ) : (
@@ -81,7 +92,7 @@ function TaskDetailPage() {
 
                     <div>
                         <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">Kategori</dt>
-                        <dd className="mt-1">
+                        <dd className="mt-1.5 flex min-h-7 items-center text-sm">
                             {task.categoryId === null
                                 ? <span className="text-sm text-gray-400">-</span>
                                 : <CategoryBadge categoryId={task.categoryId} />}

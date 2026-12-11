@@ -94,35 +94,32 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                 })}
             </div>
 
-            {categories.length > 0 && (
-                <div className="flex flex-col gap-1">
-                    <Select
-                        aria-label="Filter kategori"
-                        value={String(category)}
-                        onChange={(e) => {
-                            const value = e.target.value;
-                            setCategory(value === "all" || value === "none" ? value : Number(value));
-                        }}
-                    >
-                        <option value="all">Semua kategori</option>
-                        <option value="none">Tanpa kategori</option>
-                        {categories.map((item) => (
-                            <option key={item.id} value={item.id}>{item.name}</option>
-                        ))}
-                    </Select>
-                    <Link to="/categories" className="self-end text-sm text-gray-500 hover:text-blue-600">
-                        Kelola kategori
-                    </Link>
-                </div>
-            )}
+            <div className="grid gap-2 sm:grid-flow-col sm:auto-cols-fr">
+                {categories.length > 0 && (
+                    <div>
+                        <Select
+                            aria-label="Filter kategori"
+                            value={String(category)}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setCategory(value === "all" || value === "none" ? value : Number(value));
+                            }}
+                        >
+                            <option value="all">Semua kategori</option>
+                            <option value="none">Tanpa kategori</option>
+                            {categories.map((item) => (
+                                <option key={item.id} value={item.id}>{item.name}</option>
+                            ))}
+                        </Select>
+                    </div>
+                )}
 
-            <div className="grid grid-cols-2 gap-2">
                 <Select
                     aria-label="Filter prioritas"
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as PriorityFilter)}
                 >
-                    <option value="all">Prioritas</option>
+                    <option value="all">Semua prioritas</option>
                     {priorityOptions.map((option) => (
                         <option key={option} value={option}>
                             {priorityLabels[option]}
@@ -136,25 +133,32 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                     onChange={(e) => setSort(e.target.value as SortOption)}
                 >
                     <option value="newest">Terbaru</option>
-                    <option value="dueDate">Tenggat</option>
-                    <option value="priority">Prioritas</option>
+                    <option value="dueDate">Tenggat terdekat</option>
+                    <option value="priority">Prioritas tertinggi</option>
                 </Select>
             </div>
 
-            <div className="flex items-center justify-between text-sm text-gray-500">
-                <p>Menampilkan {shown} dari {total} tugas</p>
-                <button
-                    type="button"
-                    onClick={resetFilters}
-                    tabIndex={isFiltering ? 0 : -1}
-                    className={clsx(
-                        "flex cursor-pointer items-center gap-1 hover:text-blue-600",
-                        !isFiltering && "invisible",
+            <div className="flex items-center justify-between gap-3 text-sm text-gray-500">
+                <p>
+                    <span className="hidden sm:inline">Menampilkan </span>
+                    {shown} dari {total} tugas
+                </p>
+                <div className="flex items-center gap-3 whitespace-nowrap">
+                    {isFiltering && (
+                        <button
+                            type="button"
+                            aria-label="Reset filter"
+                            onClick={resetFilters}
+                            className="flex cursor-pointer items-center gap-1 hover:text-blue-600"
+                        >
+                            <RotateCcw aria-hidden="true" className="size-4" />
+                            <span className="hidden sm:inline">Reset</span>
+                        </button>
                     )}
-                >
-                    <RotateCcw aria-hidden="true" className="size-4" />
-                    Reset
-                </button>
+                    <Link to="/categories" className="hover:text-blue-600">
+                        Kelola kategori
+                    </Link>
+                </div>
             </div>
         </div >
     );

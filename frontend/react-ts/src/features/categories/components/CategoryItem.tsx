@@ -1,5 +1,6 @@
 import Button from "@/components/ui/button/Button";
 import Input from "@/components/ui/Input";
+import { useToast } from "@/components/ui/toast/useToast";
 import { useUpdateCategory } from "@/features/categories/hooks/useUpdateCategory";
 import type { Category } from "@/features/categories/schema"
 import { Pencil, Trash2 } from "lucide-react";
@@ -12,6 +13,8 @@ type CategoryItemProps = {
 
 export default function CategoryItem({ category, onDelete }: CategoryItemProps) {
     const { mutate: updateCategory, isPending, error, reset } = useUpdateCategory();
+    const { toast } = useToast();
+
     const [isEditing, setIsEditing] = useState(false);
     const [name, setName] = useState(category.name);
 
@@ -32,6 +35,7 @@ export default function CategoryItem({ category, onDelete }: CategoryItemProps) 
             { id: category.id, data: { name } },
             {
                 onSuccess: () => {
+                    toast("Kategori diperbarui");
                     setIsEditing(false);
                 },
             }
