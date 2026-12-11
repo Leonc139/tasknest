@@ -45,19 +45,19 @@ export default function DatePicker({ value, onChange, disablePast, ...fieldprops
                 aria-haspopup="dialog"
                 aria-expanded={open}
                 onClick={() => setOpen(!open)}
-                className="flex w-full cursor-pointer items-center justify-between rounded-md border border-gray-300 bg-white px-3 py-2 text-left outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 aria-invalid:border-red-500"
+                className="flex w-full cursor-pointer items-center justify-between rounded-md border border-gray-300 bg-white px-3 py-2 text-left outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 aria-invalid:border-red-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-blue-900"
             >
-                <span className={value ? "" : "text-gray-400"}>
+                <span className={value ? "" : "text-gray-400 dark:text-gray-500"}>
                     {value ? displayDate(value) : "Pilih tanggal"}
                 </span>
-                <CalendarDays aria-hidden="true" className="size-4 text-gray-400" />
+                <CalendarDays aria-hidden="true" className="size-4 text-gray-400 dark:text-gray-500" />
             </button>
 
             {open && (
                 <div
                     role="dialog"
                     aria-label="Pilih tanggal tenggat"
-                    className="absolute left-0 z-10 mt-1 rounded-xl border border-gray-200 bg-white p-3 shadow-lg"
+                    className="absolute left-0 z-10 mt-1 rounded-xl border border-gray-200 bg-white p-3 shadow-lg dark:border-gray-800 dark:bg-gray-900"
                 >
                     <DayPicker
                         mode="single"
@@ -75,7 +75,7 @@ export default function DatePicker({ value, onChange, disablePast, ...fieldprops
                         <button
                             type="button"
                             onClick={() => { onChange(""); setOpen(false); }}
-                            className="mt-1 w-full cursor-pointer rounded-md py-1 text-sm text-gray-500 hover:bg-gray-100"
+                            className="mt-1 w-full cursor-pointer rounded-md py-1 text-sm text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
                         >
                             Hapus tanggal
                         </button>

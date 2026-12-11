@@ -32,15 +32,15 @@ export default function CategoriesPage() {
 
     return (
         <section className="flex flex-col gap-4">
-            <Link to="/" className="flex items-center gap-2 self-start text-sm text-gray-500 hover:text-blue-600">
+            <Link to="/" className="flex items-center gap-2 self-start text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
                 <CircleArrowLeft aria-hidden="true" className="size-4" />
                 Kembali ke daftar
             </Link>
 
-            <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl">Kategori</h1>
+            <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl dark:text-blue-400">Kategori</h1>
 
             {deleteError && (
-                <p role="alert" className="text-sm text-red-600">{deleteError.message}</p>
+                <p role="alert" className="text-sm text-red-600 dark:text-red-400">{deleteError.message}</p>
             )}
 
             {categories.length === 0 ? (

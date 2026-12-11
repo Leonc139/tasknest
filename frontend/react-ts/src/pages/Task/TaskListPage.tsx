@@ -60,7 +60,7 @@ function TaskListPage() {
     return (
         <section className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-                <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl">Daftar Tugas</h1>
+                <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl dark:text-blue-400">Daftar Tugas</h1>
                 <Link
                     to="/tasks/new"
                     aria-label="Tambah tugas"
@@ -81,7 +81,7 @@ function TaskListPage() {
                 <button
                     type="button"
                     onClick={() => setConfirmClear(true)}
-                    className="flex cursor-pointer items-center gap-1 self-end text-sm text-gray-500 hover:text-red-600"
+                    className="flex cursor-pointer items-center gap-1 self-end text-sm text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
                 >
                     <Trash2 aria-hidden="true" className="size-4" />
                     Hapus yang selesai ({doneCount})

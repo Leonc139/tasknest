@@ -44,7 +44,7 @@ export default function CategoryItem({ category, onDelete }: CategoryItemProps) 
 
     return (
         <div>
-            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
+            <div className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-gray-800 dark:bg-gray-900">
                 {isEditing ? (
                     <>
                         <Input
@@ -72,7 +72,7 @@ export default function CategoryItem({ category, onDelete }: CategoryItemProps) 
                             type="button"
                             aria-label={`Ubah kategori ${category.name}`}
                             onClick={startEdit}
-                            className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-blue-600"
+                            className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-gray-100 hover:text-blue-600 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-blue-400"
                         >
                             <Pencil aria-hidden="true" className="size-4" />
                         </button>
@@ -80,7 +80,7 @@ export default function CategoryItem({ category, onDelete }: CategoryItemProps) 
                             type="button"
                             aria-label={`Hapus kategori ${category.name}`}
                             onClick={() => onDelete(category)}
-                            className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                            className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
                         >
                             <Trash2 aria-hidden="true" className="size-4" />
                         </button>
@@ -88,7 +88,7 @@ export default function CategoryItem({ category, onDelete }: CategoryItemProps) 
                 )}
             </div>
 
-            {error && <p role="alert" className="mt-1 text-sm text-red-600">{error.message}</p>}
+            {error && <p role="alert" className="mt-1 text-sm text-red-600 dark:text-red-400">{error.message}</p>}
         </div>
     );
 }

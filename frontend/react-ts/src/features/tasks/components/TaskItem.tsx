@@ -22,7 +22,7 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
 
     return (
         <div>
-            <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:border-blue-300">
+            <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:border-blue-300 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-700">
                 <input
                     type="checkbox"
                     aria-label={`Tandai ${task.title}`}
@@ -36,14 +36,14 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                 >
                     <div className="min-w-0">
                         <span
-                            className={clsx("wrap-anywhere", task.completed && "line-through text-gray-400")}
+                            className={clsx("wrap-anywhere", task.completed && "line-through text-gray-400 dark:text-gray-500")}
                         >
                             {task.title}
                         </span>
 
                         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                             {task.dueDate && (
-                                <p className={clsx("text-xs whitespace-nowrap sm:text-sm", overdue ? "text-red-600" : "text-gray-500")}>
+                                <p className={clsx("text-xs whitespace-nowrap sm:text-sm", overdue ? "text-red-600 dark:text-red-400" : "text-gray-500 dark:text-gray-400")}>
                                     {overdue && "Terlambat · "}
                                     {displayDate(task.dueDate)}
                                 </p>
@@ -66,12 +66,12 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                     type="button"
                     onClick={() => onDelete(task.id)}
                     aria-label={`Hapus ${task.title}`}
-                    className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                    className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
                 >
                     <Trash2 aria-hidden="true" className="size-4" />
                 </button>
             </div>
-            {errorMessage && <p role="alert" className="mt-1 text-sm text-red-600">{errorMessage}</p>}
+            {errorMessage && <p role="alert" className="mt-1 text-sm text-red-600 dark:text-red-400">{errorMessage}</p>}
         </div>
     )
 }

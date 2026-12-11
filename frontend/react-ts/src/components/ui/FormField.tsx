@@ -18,13 +18,13 @@ function FormField({ label, error, children }: FormFieldProps) {
 
     return (
         <div className="flex flex-col gap-1">
-            <label htmlFor={id} className="text-sm font-medium text-gray-700">{label}</label>
+            <label htmlFor={id} className="text-sm font-medium text-gray-700 dark:text-gray-200">{label}</label>
             {children({
                 id,
                 "aria-invalid": !!error,
                 "aria-describedby": error ? errorId : undefined,
             })}
-            {error && <p id={errorId} role="alert" className="text-sm text-red-600">{error}</p>}
+            {error && <p id={errorId} role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
         </div>
     )
 }

@@ -46,11 +46,11 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
         status !== "all" || priority !== "all" || sort !== "newest" || search !== "" || category !== "all";
 
     return (
-        <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
             <div className="relative">
                 <Search
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400"
+                    className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400 dark:text-gray-500"
                 />
                 <Input
                     type="text"
@@ -65,14 +65,14 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                         type="button"
                         aria-label="Hapus pencarian"
                         onClick={() => setSearch("")}
-                        className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                        className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-300"
                     >
                         <X aria-hidden="true" className="size-4" />
                     </button>
                 )}
             </div>
 
-            <div className="grid grid-cols-3 gap-1 rounded-lg bg-gray-100 p-1">
+            <div className="grid grid-cols-3 gap-1 rounded-lg bg-gray-100 p-1 dark:bg-gray-800">
                 {statusOptions.map((option) => {
                     const active = option.value === status;
 
@@ -85,8 +85,8 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                             className={clsx(
                                 "cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm",
                                 active
-                                    ? "bg-white text-blue-600 shadow-sm"
-                                    : "text-gray-500 hover:text-gray-700",
+                                    ? "bg-white text-blue-600 shadow-sm dark:bg-gray-700 dark:text-blue-300"
+                                    : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200",
                             )}
                         >
                             {option.label}
@@ -124,7 +124,7 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                 </Select>
             </div>
 
-            <div className="flex items-center justify-between gap-3 text-sm text-gray-500">
+            <div className="flex items-center justify-between gap-3 text-sm text-gray-500 dark:text-gray-400">
                 <p>
                     <span className="hidden sm:inline">Menampilkan </span>
                     {shown} dari {total} tugas
@@ -135,13 +135,13 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
                             type="button"
                             aria-label="Reset filter"
                             onClick={resetFilters}
-                            className="flex cursor-pointer items-center gap-1 hover:text-blue-600"
+                            className="flex cursor-pointer items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400"
                         >
                             <RotateCcw aria-hidden="true" className="size-4" />
                             <span className="hidden sm:inline">Reset</span>
                         </button>
                     )}
-                    <Link to="/categories" className="hover:text-blue-600">
+                    <Link to="/categories" className="hover:text-blue-600 dark:hover:text-blue-400">
                         Kelola kategori
                     </Link>
                 </div>

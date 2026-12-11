@@ -9,7 +9,7 @@ export type ComboboxOption = {
 
 type ComboboxProps = {
     id: string;
-    "aria-label"?: string| undefined;
+    "aria-label"?: string | undefined;
     "aria-invalid": boolean;
     "aria-describedby": string | undefined;
     options: ComboboxOption[];
@@ -85,7 +85,7 @@ export default function Combobox({ id, options, value, draftLabel, onChange, pla
 
     const openList = (input: HTMLInputElement) => {
         if (open) return; // sudah terbuka: jangan reset yang sedang diketik
-        
+
         setOpen(true);
         setQuery(null);
         input.select();   // seluruh teks terseleksi
@@ -131,10 +131,10 @@ export default function Combobox({ id, options, value, draftLabel, onChange, pla
                     id={listboxId}
                     role="listbox"
                     onMouseDown={(event) => event.preventDefault()}
-                    className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg"
+                    className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-gray-900"
                 >
                     {itemCount === 0 ? (
-                        <li className="px-3 py-2 text-sm text-gray-400">Tidak ada hasil</li>
+                        <li className="px-3 py-2 text-sm text-gray-400 dark:text-gray-500">Tidak ada hasil</li>
                     ) : (
                         <>
                             {filtered.map((option, index) => (
@@ -147,8 +147,8 @@ export default function Combobox({ id, options, value, draftLabel, onChange, pla
                                     onMouseEnter={() => setActiveIndex(index)}
                                     className={clsx(
                                         "cursor-pointer px-3 py-2",
-                                        index === active ? "bg-blue-50" : "bg-white",
-                                        option.value === value && "font-medium text-blue-600",
+                                        index === active ? "bg-blue-50 dark:bg-gray-800" : "bg-white dark:bg-gray-900",
+                                        option.value === value && "font-medium text-blue-600 dark:text-blue-400",
                                     )}
                                 >
                                     {option.label}
@@ -162,8 +162,8 @@ export default function Combobox({ id, options, value, draftLabel, onChange, pla
                                     onClick={() => handleChoose(filtered.length)}
                                     onMouseEnter={() => setActiveIndex(filtered.length)}
                                     className={clsx(
-                                        "cursor-pointer px-3 py-2 text-blue-600",
-                                        active === filtered.length ? "bg-blue-50" : "bg-white",
+                                        "cursor-pointer px-3 py-2 text-blue-600 dark:text-blue-400",
+                                        active === filtered.length ? "bg-blue-50 dark:bg-gray-800" : "bg-white dark:bg-gray-900",
                                     )}
                                 >
                                     Buat &quot;{trimmed}&quot;

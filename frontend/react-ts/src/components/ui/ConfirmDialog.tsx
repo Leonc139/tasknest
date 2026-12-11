@@ -23,7 +23,7 @@ export default function ConfirmDialog({
 }: ConfirmDialogProps) {
     return (
         <Modal open={open} title={title} onClose={onCancel}>
-            <p className="mt-2 text-sm text-gray-600">{description}</p>
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{description}</p>
             <div className="mt-6 flex justify-end gap-2">
                 <Button variant="secondary" onClick={onCancel} disabled={isPending}>Batal</Button>
                 <Button variant="danger" onClick={onConfirm} disabled={isPending}>

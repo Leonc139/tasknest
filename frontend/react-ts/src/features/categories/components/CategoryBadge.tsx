@@ -9,7 +9,7 @@ export default function CategoryBadge({ categoryId }: { categoryId: number | nul
     if (!category) return null;
 
     return (
-        <span className="rounded-full bg-gray-100 px-2 text-xs text-gray-600 sm:text-sm">
+        <span className="rounded-full bg-gray-100 px-2 text-xs text-gray-600 sm:text-sm dark:bg-gray-800 dark:text-gray-300">
             {category.name}
         </span>
     )
