@@ -8,7 +8,7 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 
 - Daftar, masuk, dan keluar dengan akun
 - Setiap pengguna hanya melihat dan mengubah tugasnya sendiri
-- Tambah, centang, ubah, dan hapus tugas (hapus meminta konfirmasi dulu)
+- Tambah, centang, ubah, dan hapus tugas. Tugas yang baru dihapus bisa **diurungkan** selama 5 detik
 - **Catatan** pada setiap tugas, dan halaman detail yang menampilkan status, prioritas, tenggat, kategori, dan catatan
 - **Kategori** buatan sendiri, berlaku per pengguna:
   - dipilih lewat kolom yang bisa dicari (*combobox*) dan bisa dipakai dengan keyboard
@@ -19,6 +19,7 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - **Ringkasan** jumlah tugas hari ini, terlambat, dan selesai
 - **Pencarian** judul, filter status (semua, belum selesai, selesai), prioritas, dan kategori, pengurutan (terbaru, tenggat terdekat, prioritas), serta tombol reset
 - Perubahan terasa langsung (*optimistic update*) dan dikembalikan bila gagal
+- Pemberitahuan singkat (*toast*) saat tugas atau kategori disimpan, diubah, dihapus, atau gagal diproses
 - Percobaan login yang gagal berulang dibatasi sementara
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
 
@@ -109,11 +110,12 @@ Server Vercel berjalan di Linux, yang membedakan huruf besar dan kecil pada nama
 - **Komponen yang bisa dipakai umum:** combobox dibuat sekali (pencarian, keyboard, dan atribut aksesibilitas) lalu dipakai lewat props tanpa tahu apa itu "kategori".
 - **Bentuk data di form berbeda dari yang disimpan:** nama kategori baru hanya ada di form dan dibuat saat tugas disimpan, sehingga schema form dipisah dari schema yang dikirim ke server.
 - **Perbedaan huruf besar dan kecil pada nama file:** build di Linux menolak impor yang cocok di macOS, jadi nama folder harus konsisten dengan yang dicatat git.
+- **Menunda aksi yang belum bisa dibatalkan:** penghapusan tugas baru dikirim ke server setelah 5 detik, sehingga "urungkan" cukup membatalkan timer. Tugas yang masih menunggu ikut dihapus saat pengguna pindah halaman.
+- **React Context:** sistem toast dibuat sendiri (Provider, hook, dan tampilan terpisah) sehingga pesan bisa dipanggil dari halaman mana pun tanpa mengoper props.
 
 ## Rencana berikutnya
 
-- Urungkan penghapusan tugas, dan hapus semua tugas yang selesai
+- Hapus semua tugas yang selesai
 - Mode gelap
 - Combobox juga untuk filter kategori
 - Pemasangan sebagai aplikasi (PWA)
-- Screenshot tampilan aplikasi
