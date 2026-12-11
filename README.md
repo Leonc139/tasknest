@@ -24,6 +24,7 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
 - Hapus semua tugas yang selesai sekaligus, dengan konfirmasi
 - dipilih lewat kolom yang bisa dicari (*combobox*) dan bisa dipakai dengan keyboard, termasuk untuk menyaring daftar
+- **Mode gelap** lewat tombol di header. Pilihan diingat di browser, dan ikut pengaturan sistem bila belum pernah memilih
 
 ## Teknologi
 
@@ -114,8 +115,8 @@ Server Vercel berjalan di Linux, yang membedakan huruf besar dan kecil pada nama
 - **Perbedaan huruf besar dan kecil pada nama file:** build di Linux menolak impor yang cocok di macOS, jadi nama folder harus konsisten dengan yang dicatat git.
 - **Menunda aksi yang belum bisa dibatalkan:** penghapusan tugas baru dikirim ke server setelah 5 detik, sehingga "urungkan" cukup membatalkan timer. Tugas yang masih menunggu ikut dihapus saat pengguna pindah halaman.
 - **React Context:** sistem toast dibuat sendiri (Provider, hook, dan tampilan terpisah) sehingga pesan bisa dipanggil dari halaman mana pun tanpa mengoper props.
+- **Mode gelap dengan Tailwind:** varian `dark:` diaktifkan lewat class di `<html>`, dan sebuah skrip kecil di `index.html` memasang class itu sebelum React dimuat supaya layar tidak berkedip putih. Kontrol bawaan browser ikut gelap lewat `color-scheme`, dan bagian yang tidak bisa diatur lewat Tailwind (kalender, dropdown) memakai CSS biasa.
 
 ## Rencana berikutnya
 
-- Mode gelap
 - Pemasangan sebagai aplikasi (PWA)
