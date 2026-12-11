@@ -12,6 +12,7 @@ import {
 } from "@/features/tasks/store";
 import { useCategories } from "@/features/categories/hooks/useCategories";
 import { Link } from "react-router";
+import CategoryFilterCombobox from "@/features/categories/components/CategoryFilterCombobox";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -96,22 +97,7 @@ export default function TaskFilter({ shown, total }: TaskFilterProps) {
 
             <div className="grid gap-2 sm:grid-flow-col sm:auto-cols-fr">
                 {categories.length > 0 && (
-                    <div>
-                        <Select
-                            aria-label="Filter kategori"
-                            value={String(category)}
-                            onChange={(e) => {
-                                const value = e.target.value;
-                                setCategory(value === "all" || value === "none" ? value : Number(value));
-                            }}
-                        >
-                            <option value="all">Semua kategori</option>
-                            <option value="none">Tanpa kategori</option>
-                            {categories.map((item) => (
-                                <option key={item.id} value={item.id}>{item.name}</option>
-                            ))}
-                        </Select>
-                    </div>
+                    <CategoryFilterCombobox value={category} onChange={setCategory} />
                 )}
 
                 <Select

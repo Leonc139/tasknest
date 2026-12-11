@@ -116,7 +116,5 @@ Server Vercel berjalan di Linux, yang membedakan huruf besar dan kecil pada nama
 
 ## Rencana berikutnya
 
-- Hapus semua tugas yang selesai
 - Mode gelap
-- Combobox juga untuk filter kategori
 - Pemasangan sebagai aplikasi (PWA)

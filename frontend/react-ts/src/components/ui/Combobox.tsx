@@ -9,6 +9,7 @@ export type ComboboxOption = {
 
 type ComboboxProps = {
     id: string;
+    "aria-label"?: string| undefined;
     "aria-invalid": boolean;
     "aria-describedby": string | undefined;
     options: ComboboxOption[];
