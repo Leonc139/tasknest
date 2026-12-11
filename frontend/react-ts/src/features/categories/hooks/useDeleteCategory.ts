@@ -5,7 +5,7 @@ export function useDeleteCategory() {
     const queryClient = useQueryClient()
 
     return useMutation({
-        mutationFn: ({ id }: { id: number }) => deleteCategory(id),
+        mutationFn: deleteCategory,
         onSuccess: () => Promise.all([
             queryClient.invalidateQueries({ queryKey: ["categories"] }),
             queryClient.invalidateQueries({ queryKey: ["tasks"] })

@@ -20,14 +20,17 @@ export const taskSchema = z.object({
     categoryId: z.number().int().nullable()
 });
 
-export const taskFormSchema = taskSchema.pick({
-    title: true,
-    priority: true,
-    dueDate: true,
-    description: true,
-    categoryId: true
-})
+export const taskFormSchema = taskSchema
+    .pick({
+        title: true,
+        priority: true,
+        dueDate: true,
+        description: true,
+        categoryId: true
+    })
+    .extend({ newCategoryName: z.string().trim().max(30, "Maksimal 30 karakter") });
 
 export type Task = z.infer<typeof taskSchema>;
 export type TaskFormValues = z.infer<typeof taskFormSchema>;
+export type TaskInput = Omit<TaskFormValues, "newCategoryName">;
 export type CreateTaskInput = Omit<Task, "id">;

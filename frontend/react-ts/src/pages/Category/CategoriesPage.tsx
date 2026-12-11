@@ -69,7 +69,7 @@ export default function CategoriesPage() {
                     if (!categoryToDelete) return;
 
                     deleteCategory(
-                        { id: categoryToDelete.id },
+                        categoryToDelete.id,
                         {
                             onSuccess: () => {
                                 // kalau filter sedang memilih kategori ini, kembalikan ke "semua"

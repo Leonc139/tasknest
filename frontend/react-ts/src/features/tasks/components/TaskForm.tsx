@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import Button from "@/components/ui/button/Button";
 import DatePicker from "@/components/ui/DatePicker";
 import FormField from "@/components/ui/FormField";
@@ -31,11 +31,14 @@ export default function TaskForm({
         register,
         handleSubmit,
         control,
+        setValue,
         formState: { errors },
     } = useForm<TaskFormValues>({
         resolver: zodResolver(taskFormSchema),
         defaultValues,
     });
+
+    const newCategoryName = useWatch({ control, name: "newCategoryName" });
 
     return (
         <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
@@ -66,12 +69,23 @@ export default function TaskForm({
                 control={control}
                 name="categoryId"
                 render={({ field }) => (
-                    <FormField label="Kategori (opsional)" error={errors.categoryId?.message}>
+                    <FormField
+                        label="Kategori (opsional)"
+                        error={errors.categoryId?.message ?? errors.newCategoryName?.message}
+                    >
                         {(fieldProps) => (
                             <CategoryField
                                 {...fieldProps}
                                 value={field.value}
-                                onChange={field.onChange}
+                                newName={newCategoryName}
+                                onSelect={(categoryId) => {
+                                    field.onChange(categoryId);
+                                    setValue("newCategoryName", "");
+                                }}
+                                onCreateName={(name) => {
+                                    field.onChange(null);
+                                    setValue("newCategoryName", name, { shouldValidate: true });
+                                }}
                             />
                         )}
                     </FormField>

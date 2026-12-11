@@ -1,14 +1,15 @@
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import { useCreateCategory } from "@/features/categories/hooks/useCreateCategory";
 import TaskForm from "@/features/tasks/components/TaskForm";
 import { useCreateTask } from "@/features/tasks/hooks/useCreateTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks";
 import { useUpdateTask } from "@/features/tasks/hooks/useUpdateTask";
-import type { TaskFormValues } from "@/features/tasks/schema";
+import type { TaskFormValues, TaskInput } from "@/features/tasks/schema";
 import { CircleArrowLeft } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 
-const emptyValues: TaskFormValues = { title: "", priority: "low", dueDate: "", description: "", categoryId: null };
+const emptyValues: TaskFormValues = { title: "", priority: "low", dueDate: "", description: "", categoryId: null, newCategoryName: "" };
 
 function TaskFormPage() {
     const { id } = useParams();
@@ -18,6 +19,11 @@ function TaskFormPage() {
     const { data, isPending, error } = useTasks();
     const { mutate: createTask, isPending: isCreating, error: createError } = useCreateTask();
     const { mutate: updateTask, isPending: isSaving, error: saveError } = useUpdateTask();
+    const {
+        mutate: createCategory,
+        isPending: isCreatingCategory,
+        error: categoryError,
+    } = useCreateCategory();
 
     const task = isEdit ? data?.find((item) => item.id === Number(id)) : undefined;
 
@@ -26,20 +32,43 @@ function TaskFormPage() {
     if (isEdit && !task) return <p>Task tidak ditemukan</p>
 
     const defaultValues: TaskFormValues = task
-        ? { title: task.title, priority: task.priority, dueDate: task.dueDate ?? "", description: task.description ?? "", categoryId: task.categoryId } : emptyValues;
+        ? {
+            title: task.title,
+            priority: task.priority,
+            dueDate: task.dueDate ?? "",
+            description: task.description ?? "",
+            categoryId: task.categoryId,
+            newCategoryName: "",
+        }
+        : emptyValues;
 
-    const handleSubmit = (values: TaskFormValues) => {
+    // simpan tugas (tambah atau ubah); data sudah tanpa newCategoryName
+    const saveTask = (data: TaskInput) => {
         if (task) {
             updateTask(
-                { id: task.id, data: values },
+                { id: task.id, data },
                 { onSuccess: () => navigate(`/tasks/${task.id}`) }
             )
         } else {
             createTask(
-                { ...values, completed: false },
+                { ...data, completed: false },
                 { onSuccess: () => navigate("/") }
             )
         }
+    }
+
+    const handleSubmit = ({ newCategoryName, ...data }: TaskFormValues) => {
+        // tidak ada kategori baru: langsung simpan tugas
+        if (newCategoryName === "") {
+            saveTask(data);
+            return;
+        }
+
+        // ada kategori baru: buat dulu, lalu simpan tugas dengan id-nya
+        createCategory(
+            { name: newCategoryName },
+            { onSuccess: (category) => saveTask({ ...data, categoryId: category.id }) }
+        )
     }
 
     return (
@@ -61,8 +90,8 @@ function TaskFormPage() {
                     defaultValues={defaultValues}
                     onSubmit={handleSubmit}
                     submitLabel={isEdit ? "Simpan" : "Tambah"}
-                    isPending={isEdit ? isSaving : isCreating}
-                    error={(isEdit ? saveError : createError)?.message}
+                    isPending={isCreatingCategory || (isEdit ? isSaving : isCreating)}
+                    error={(categoryError ?? (isEdit ? saveError : createError))?.message}
                 />
             </div>
         </div>
