@@ -1,3 +1,4 @@
+import AuthLayout from "@/components/AuthLayout";
 import Button from "@/components/ui/button/Button";
 import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
@@ -28,10 +29,18 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="mx-auto mt-12 w-full max-w-sm rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <h1 className="text-2xl font-bold">Daftar</h1>
-            <p className="mt-1 mb-6 text-sm text-gray-500 dark:text-gray-400">Daftar untuk bisa memulai tugasmu.</p>
-
+        <AuthLayout
+            title="Daftar"
+            subtitle="Daftar untuk bisa memulai tugasmu."
+            footer={
+                <>
+                    Sudah punya akun?{" "}
+                    <Link to="/login" className="text-blue-600 hover:underline dark:text-blue-400">
+                        Masuk
+                    </Link>
+                </>
+            }
+        >
             <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
                 <FormField label="Username" error={errors.username?.message}>
                     {(fieldProps) => (
@@ -61,10 +70,6 @@ export default function RegisterPage() {
                     {isPending ? "Memproses..." : "Daftar"}
                 </Button>
             </form>
-
-            <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
-                Sudah punya akun? <Link to="/login" className="text-blue-600 hover:underline dark:text-blue-400">Masuk</Link>
-            </p>
-        </div>
+        </AuthLayout>
     )
 }

@@ -13,13 +13,13 @@ import { Route, Routes } from "react-router"
 function App() {
   return (
     <Routes>
+      {/* bebas dibuka */}
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
+      
       <Route element={<Layout />}>
-        {/* bebas dibuka */}
-        <Route element={<GuestRoute />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-        </Route>
-
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<TaskListPage />} />
