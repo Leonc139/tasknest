@@ -1,25 +1,21 @@
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
-import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import UndoBar from "@/components/ui/UndoBar";
 import TaskFilter from "@/features/tasks/components/TaskFilter";
 import TaskItem from "@/features/tasks/components/TaskItem"
 import TaskSummary from "@/features/tasks/components/TaskSummary";
-import { useDeleteTask } from "@/features/tasks/hooks/useDeleteTask";
 import { useTasks } from "@/features/tasks/hooks/useTasks"
-import type { Task } from "@/features/tasks/schema";
+import { useUndoableDelete } from "@/features/tasks/hooks/useUndoableDelete";
 import { useTaskFilterStore } from "@/features/tasks/store";
 import { sortTasks } from "@/features/tasks/utils";
 import { Plus } from "lucide-react";
-import { useState } from "react";
 import { Link } from "react-router";
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
-    const { mutate: deleteTask, isPending: deletePending, error: deleteError } = useDeleteTask();
-
-    const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
+    const { pendingTask, remove, undo, deleteError } = useUndoableDelete();
 
     const priority = useTaskFilterStore((state) => state.priority);
     const search = useTaskFilterStore((state) => state.search);
@@ -31,10 +27,12 @@ function TaskListPage() {
 
     if (error && !data) return <ErrorState message={error.message} />
 
+    const tasks = data.filter((task) => task.id !== pendingTask?.id);
+
     const keyword = search.trim().toLowerCase();
 
     const filteredTasks = sortTasks(
-        data.filter(
+        tasks.filter(
             (task) =>
                 (status === "all" ||
                     (status === "active" && !task.completed) ||
@@ -48,7 +46,7 @@ function TaskListPage() {
     )
 
     let emptyMessage: string | null = null;
-    if (data.length === 0) emptyMessage = "Belum ada tugas. Tambahkan yang pertama di atas!";
+    if (tasks.length === 0) emptyMessage = "Belum ada tugas. Tambahkan yang pertama di atas!";
     else if (filteredTasks.length === 0) emptyMessage = "Tidak ada hasil filter";
 
     return (
@@ -67,9 +65,9 @@ function TaskListPage() {
                 </Link>
             </div>
 
-            <TaskSummary tasks={data} />
+            <TaskSummary tasks={tasks} />
 
-            <TaskFilter shown={filteredTasks.length} total={data.length} />
+            <TaskFilter shown={filteredTasks.length} total={tasks.length} />
 
             {deleteError && <p role="alert" className="text-sm text-red-600">{deleteError.message}</p>}
 
@@ -79,24 +77,15 @@ function TaskListPage() {
                 <ul className="space-y-2">
                     {filteredTasks.map((task) => (
                         <li key={task.id}>
-                            <TaskItem task={task} onDelete={() => setTaskToDelete(task)} />
+                            <TaskItem task={task} onDelete={() => remove(task)} />
                         </li>
                     ))}
                 </ul>
             )}
 
-            <ConfirmDialog
-                open={taskToDelete !== null}
-                title="Hapus tugas?"
-                description={`"${taskToDelete?.title ?? ""}" akan dihapus permanen.`}
-                isPending={deletePending}
-                onCancel={() => setTaskToDelete(null)}
-                onConfirm={() => {
-                    if (!taskToDelete) return;
-                    deleteTask(taskToDelete.id);
-                    setTaskToDelete(null);
-                }}
-            />
+            {pendingTask && (
+                <UndoBar message={`"${pendingTask.title}" dihapus`} onUndo={undo} />
+            )}
         </section>
     )
 }

@@ -36,24 +36,30 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                 >
                     <div className="min-w-0">
                         <span
-                            className={clsx("wrap-anywhere", task.completed && 'line-through text-gray-400')}
+                            className={clsx("wrap-anywhere", task.completed && "line-through text-gray-400")}
                         >
                             {task.title}
                         </span>
 
                         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                             {task.dueDate && (
-                                <p className={clsx("text-xs sm:text-sm", overdue ? "text-red-600" : "text-gray-500")}>
+                                <p className={clsx("text-xs whitespace-nowrap sm:text-sm", overdue ? "text-red-600" : "text-gray-500")}>
                                     {overdue && "Terlambat · "}
                                     {displayDate(task.dueDate)}
                                 </p>
                             )}
 
+                            <span className="sm:hidden">
+                                <Badge priority={task.priority} />
+                            </span>
+
                             <CategoryBadge categoryId={task.categoryId} />
                         </div>
                     </div>
 
-                    <Badge priority={task.priority} />
+                    <span className="hidden shrink-0 sm:block">
+                        <Badge priority={task.priority} />
+                    </span>
                 </Link>
 
                 <button
