@@ -23,7 +23,6 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - Percobaan login yang gagal berulang dibatasi sementara
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
 - Hapus semua tugas yang selesai sekaligus, dengan konfirmasi
-- dipilih lewat kolom yang bisa dicari (*combobox*) dan bisa dipakai dengan keyboard, termasuk untuk menyaring daftar
 - **Mode gelap** lewat tombol di header. Pilihan diingat di browser, dan ikut pengaturan sistem bila belum pernah memilih
 
 ## Teknologi
