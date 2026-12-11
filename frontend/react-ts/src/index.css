@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 .rdp-root {
   --rdp-accent-color: #2563eb;
   --rdp-accent-background-color: #dbeafe;
@@ -42,4 +44,21 @@
     color: #2563eb;
     font-weight: 600;
   }
+
+  .dark .custom-select::picker(select) {
+    border-color: #374151;
+    background: #111827;
+    color: #f3f4f6;
+  }
+}
+
+/* kontrol bawaan browser (scrollbar, checkbox, kalender input) ikut gelap */
+html.dark {
+  color-scheme: dark;
+}
+
+/* kalender */
+.dark .rdp-root {
+  --rdp-accent-color: #60a5fa;
+  --rdp-accent-background-color: #1e3a8a;
 }
