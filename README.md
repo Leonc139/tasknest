@@ -10,10 +10,14 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - Setiap pengguna hanya melihat dan mengubah tugasnya sendiri
 - Tambah, centang, ubah, dan hapus tugas (hapus meminta konfirmasi dulu)
 - **Catatan** pada setiap tugas, dan halaman detail yang menampilkan status, prioritas, tenggat, kategori, dan catatan
-- **Kategori** buatan sendiri: bisa dibuat langsung dari form tugas, dan tampil sebagai label di daftar dan detail. Setiap pengguna punya daftar kategorinya sendiri
+- **Kategori** buatan sendiri, berlaku per pengguna:
+  - dipilih lewat kolom yang bisa dicari (*combobox*) dan bisa dipakai dengan keyboard
+  - nama baru bisa diketik langsung di form tugas, dan baru dibuat saat tugas disimpan
+  - tampil sebagai label di daftar dan detail, serta bisa dipakai untuk menyaring daftar
+  - bisa diubah nama atau dihapus di halaman kelola kategori (tugas di dalamnya tidak ikut terhapus)
 - **Tenggat waktu** dengan kalender pilih tanggal, dan penanda merah untuk tugas yang terlambat
 - **Ringkasan** jumlah tugas hari ini, terlambat, dan selesai
-- **Pencarian** judul, filter status (semua, belum selesai, selesai) dan prioritas, pengurutan (terbaru, tenggat terdekat, prioritas), serta tombol reset
+- **Pencarian** judul, filter status (semua, belum selesai, selesai), prioritas, dan kategori, pengurutan (terbaru, tenggat terdekat, prioritas), serta tombol reset
 - Perubahan terasa langsung (*optimistic update*) dan dikembalikan bila gagal
 - Percobaan login yang gagal berulang dibatasi sementara
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
@@ -36,6 +40,7 @@ Browser → Vercel (React + API Express) → Turso (database)
 - Login memakai **session** yang disimpan di database. Browser hanya memegang kode acak di cookie `httpOnly`, bukan data pengguna.
 - Password disimpan sebagai **hash** (scrypt dengan salt acak), tidak pernah sebagai teks asli.
 - Server memeriksa pemilik setiap tugas dan setiap kategori. Pengguna lain mendapat `404` untuk tugas yang bukan miliknya, dan kategori milik orang lain ditolak saat dipasang pada tugas.
+- Menghapus kategori dan mengosongkan kategori pada tugas-tugasnya dilakukan dalam satu transaksi, sehingga tidak ada keadaan setengah jadi.
 - Percobaan login yang gagal dicatat di database, sehingga pembatasannya tetap berlaku di lingkungan serverless.
 - Frontend dan API berada di satu alamat, sehingga cookie login terkirim otomatis tanpa pengaturan CORS khusus.
 
@@ -88,6 +93,8 @@ Isi `migrate.ts` cukup perintah yang belum pernah dijalankan, karena `ALTER TABL
 
 Proyek ini dipasang di Vercel dari satu repository. `vercel.json` mengatur cara build dan membagi alamat: `/api/*` ke Express, alamat lain ke React. Database dibuat di Turso, dan `DATABASE_URL` serta `DATABASE_TOKEN` diisi lewat *Environment Variables* di Vercel. Situs online memakai database produksi yang nilainya disimpan di Vercel; file `.env` di laptop tidak ikut diunggah.
 
+Server Vercel berjalan di Linux, yang membedakan huruf besar dan kecil pada nama file, sedangkan macOS tidak. Karena itu nama folder dan file di kode harus persis sama dengan yang tercatat di git (ganti nama dengan `git mv`).
+
 ## Yang saya pelajari
 
 - **Session dibanding JWT:** session disimpan di server sehingga bisa dicabut kapan saja, misalnya saat logout.
@@ -99,11 +106,14 @@ Proyek ini dipasang di Vercel dari satu repository. `vercel.json` mengatur cara 
 - **Relasi dua tabel:** tugas menyimpan nomor kategori, bukan namanya, sehingga nama cukup diubah di satu tempat. Server juga memeriksa bahwa kategori yang dikirim benar-benar milik pengguna itu.
 - **Satu form untuk dua keperluan:** komponen form yang sama dipakai untuk tambah dan ubah lewat props, dan satu halaman melayani dua alamat.
 - **Mengubah database yang sudah berisi data:** migrasi dijalankan di database pengembangan dulu, lalu di produksi sebelum kode online.
+- **Komponen yang bisa dipakai umum:** combobox dibuat sekali (pencarian, keyboard, dan atribut aksesibilitas) lalu dipakai lewat props tanpa tahu apa itu "kategori".
+- **Bentuk data di form berbeda dari yang disimpan:** nama kategori baru hanya ada di form dan dibuat saat tugas disimpan, sehingga schema form dipisah dari schema yang dikirim ke server.
+- **Perbedaan huruf besar dan kecil pada nama file:** build di Linux menolak impor yang cocok di macOS, jadi nama folder harus konsisten dengan yang dicatat git.
 
 ## Rencana berikutnya
 
-- Filter dan pengelolaan kategori (ubah nama, hapus)
-- Kolom kategori yang bisa dicari (combobox) kalau jumlahnya banyak
+- Urungkan penghapusan tugas, dan hapus semua tugas yang selesai
 - Mode gelap
-- Urungkan penghapusan dan hapus semua tugas yang selesai
+- Combobox juga untuk filter kategori
+- Pemasangan sebagai aplikasi (PWA)
 - Screenshot tampilan aplikasi
