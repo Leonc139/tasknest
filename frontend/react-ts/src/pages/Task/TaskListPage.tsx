@@ -5,6 +5,7 @@ import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
 import { useToast } from "@/components/ui/toast/useToast";
 import UndoBar from "@/components/ui/UndoBar";
+import { useMe } from "@/features/auth/hooks/useMe";
 import TaskFilter from "@/features/tasks/components/TaskFilter";
 import TaskItem from "@/features/tasks/components/TaskItem"
 import TaskSummary from "@/features/tasks/components/TaskSummary";
@@ -12,13 +13,14 @@ import { useDeleteCompletedTasks } from "@/features/tasks/hooks/useDeleteComplet
 import { useTasks } from "@/features/tasks/hooks/useTasks"
 import { useUndoableDelete } from "@/features/tasks/hooks/useUndoableDelete";
 import { useTaskFilterStore } from "@/features/tasks/store";
-import { sortTasks } from "@/features/tasks/utils";
+import { isDueToday, isOverdue, sortTasks } from "@/features/tasks/utils";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
 function TaskListPage() {
     const { data, isPending, error } = useTasks();
+    const { data: user } = useMe();
     const { pendingTask, remove, undo } = useUndoableDelete();
     const { toast } = useToast();
     const { mutate: clearCompleted, isPending: isClearing } = useDeleteCompletedTasks();
@@ -36,6 +38,12 @@ function TaskListPage() {
 
     const tasks = data.filter((task) => task.id !== pendingTask?.id);
     const doneCount = tasks.filter((task) => task.completed).length;
+    const urgentCount = tasks.filter((task) => isDueToday(task) || isOverdue(task)).length;
+
+    const greeting =
+        urgentCount > 0
+            ? `Ada ${urgentCount} tugas yang perlu kamu perhatikan hari ini.`
+            : "Tidak ada tugas yang mendesak hari ini.";
 
     const keyword = search.trim().toLowerCase();
 
@@ -60,7 +68,12 @@ function TaskListPage() {
     return (
         <section className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-                <h1 className="text-2xl font-bold text-blue-600 sm:text-3xl dark:text-blue-400">Daftar Tugas</h1>
+                <div>
+                    <h1 className="text-2xl font-bold sm:text-3xl">
+                        Halo{user ? `, ${user.username}` : ""} 👋
+                    </h1>
+                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{greeting}</p>
+                </div>
                 <Link
                     to="/tasks/new"
                     aria-label="Tambah tugas"

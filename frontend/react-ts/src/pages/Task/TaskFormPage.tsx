@@ -102,6 +102,7 @@ function TaskFormPage() {
                     defaultValues={defaultValues}
                     onSubmit={handleSubmit}
                     submitLabel={isEdit ? "Simpan" : "Tambah"}
+                    cancelTo={isEdit ? `/tasks/${id}` : "/"}
                     isPending={isCreatingCategory || (isEdit ? isSaving : isCreating)}
                     error={(categoryError ?? (isEdit ? saveError : createError))?.message}
                 />

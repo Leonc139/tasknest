@@ -1,5 +1,6 @@
 import Badge from "@/components/ui/Badge";
 import CategoryBadge from "@/features/categories/components/CategoryBadge";
+import { priorityBorders, priorityLabels } from "@/features/tasks/constants";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
 import { isOverdue } from "@/features/tasks/utils";
@@ -22,7 +23,12 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
 
     return (
         <div>
-            <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:border-blue-300 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-blue-700">
+            <div
+                className={clsx(
+                    "flex items-center gap-3 rounded-xl border border-l-4 border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:shadow-md dark:border-gray-800 dark:bg-gray-900",
+                    priorityBorders[task.priority],
+                )}
+            >
                 <input
                     type="checkbox"
                     aria-label={`Tandai ${task.title}`}
@@ -49,9 +55,8 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                                 </p>
                             )}
 
-                            <span className="sm:hidden">
-                                <Badge priority={task.priority} />
-                            </span>
+                            {/* di HP, prioritas ditunjukkan garis warna di kiri kartu; teks ini untuk pembaca layar */}
+                            <span className="sr-only sm:hidden">Prioritas {priorityLabels[task.priority].toLowerCase()}</span>
 
                             <CategoryBadge categoryId={task.categoryId} />
                         </div>

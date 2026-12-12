@@ -4,7 +4,10 @@ import clsx from "clsx";
 import Badge from "@/components/ui/Badge";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
+import Button from "@/components/ui/button/Button";
+import { priorityDots } from "@/features/tasks/constants";
 import { useTasks } from "@/features/tasks/hooks/useTasks";
+import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import { isOverdue } from "@/features/tasks/utils";
 import { displayDate } from "@/lib/date";
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
@@ -14,6 +17,7 @@ function TaskDetailPage() {
     const { id } = useParams();
 
     const { data, isPending, error } = useTasks();
+    const { mutate: toggle, isPending: isToggling, error: toggleError } = useToggleTask();
 
     const task = data?.find((item) => item.id === Number(id));
 
@@ -32,7 +36,10 @@ function TaskDetailPage() {
                 Kembali ke daftar
             </Link>
 
-            <article className="rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+                {/* Garis warna prioritas */}
+                <div aria-hidden="true" className={clsx("h-1.5", priorityDots[task.priority])} />
+
                 {/* Kepala: judul, status, tombol ubah */}
                 <div className="flex items-start justify-between gap-3 p-4 sm:p-5">
                     <div className="min-w-0">
@@ -72,15 +79,15 @@ function TaskDetailPage() {
                 </div>
 
                 {/* Info: prioritas, tenggat, kategori */}
-                <dl className="grid gap-4 border-t border-gray-100 p-4 sm:grid-cols-3 sm:p-5 dark:border-gray-800">
-                    <div>
+                <dl className="grid gap-2 border-t border-gray-100 p-4 sm:grid-cols-3 sm:gap-4 sm:p-5 dark:border-gray-800">
+                    <div className="flex items-center justify-between sm:block">
                         <dt className="text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">Prioritas</dt>
-                        <dd className="mt-1.5 flex min-h-7 items-center text-sm"><Badge priority={task.priority} /></dd>
+                        <dd className="flex min-h-7 items-center text-sm sm:mt-1.5"><Badge priority={task.priority} /></dd>
                     </div>
 
-                    <div>
+                    <div className="flex items-center justify-between sm:block">
                         <dt className="text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">Tenggat</dt>
-                        <dd className="mt-1.5 flex min-h-7 items-center text-sm">
+                        <dd className="flex min-h-7 items-center text-sm sm:mt-1.5">
                             {task.dueDate ? (
                                 <span className={clsx("flex items-center gap-1.5", overdue ? "font-medium text-red-600 dark:text-red-400" : "text-gray-700 dark:text-gray-200")}>
                                     <CalendarDays aria-hidden="true" className="size-4" />
@@ -92,9 +99,9 @@ function TaskDetailPage() {
                         </dd>
                     </div>
 
-                    <div>
+                    <div className="flex items-center justify-between sm:block">
                         <dt className="text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">Kategori</dt>
-                        <dd className="mt-1.5 flex min-h-7 items-center text-sm">
+                        <dd className="flex min-h-7 items-center text-sm sm:mt-1.5">
                             {task.categoryId === null
                                 ? <span className="text-sm text-gray-400 dark:text-gray-500">-</span>
                                 : <CategoryBadge categoryId={task.categoryId} />}
@@ -111,6 +118,22 @@ function TaskDetailPage() {
                         </p>
                     ) : (
                         <p className="mt-2 text-sm text-gray-400 dark:text-gray-500">Tidak ada catatan.</p>
+                    )}
+                </div>
+
+                {/* Aksi cepat */}
+                <div className="border-t border-gray-100 bg-gray-50 p-4 sm:px-5 dark:border-gray-800 dark:bg-gray-950/50">
+                    <Button
+                        variant={task.completed ? "secondary" : "primary"}
+                        disabled={isToggling}
+                        onClick={() => toggle({ id: task.id, completed: !task.completed })}
+                        className="flex w-full items-center justify-center gap-2"
+                    >
+                        <CircleCheck aria-hidden="true" className="size-4" />
+                        {task.completed ? "Tandai belum selesai" : "Tandai selesai"}
+                    </Button>
+                    {toggleError && (
+                        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{toggleError.message}</p>
                     )}
                 </div>
             </article>
