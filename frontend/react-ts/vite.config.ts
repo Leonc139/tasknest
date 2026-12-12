@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'TaskNest',
         short_name: 'TaskNest',
-        description: 'Satu orang untuk semua tugasmu',
+        description: 'Satu sarang untuk semua tugasmu.',
         lang: 'id',
         start_url: '/',
         scope: '/',
