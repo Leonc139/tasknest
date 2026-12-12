@@ -10,7 +10,7 @@ type AuthLayoutProps = {
 
 export default function AuthLayout({ title, subtitle, footer, children }: AuthLayoutProps) {
     return (
-        <div className="relative flex min-h-screen flex-col items-center justify-center bg-linear-to-b from-blue-50 to-gray-50 px-4 py-10 text-gray-900 dark:from-gray-900 dark:to-gray-950 dark:text-gray-100">
+        <div className="relative flex min-h-screen flex-col items-center justify-center bg-gray-50 px-4 py-10 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
             <div className="absolute top-4 right-4">
                 <ThemeToggle />
             </div>
@@ -20,7 +20,7 @@ export default function AuthLayout({ title, subtitle, footer, children }: AuthLa
                 TaskNest
             </div>
             <p className="mt-2 mb-6 text-center text-sm text-gray-500 dark:text-gray-400">
-                Kelola tugasmu, tetap teratur.
+                Satu sarang untuk semua tugasmu.
             </p>
 
             <div className="w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-6 shadow-lg dark:border-gray-800 dark:bg-gray-900">

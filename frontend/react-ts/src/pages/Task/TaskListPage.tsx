@@ -13,7 +13,7 @@ import { useDeleteCompletedTasks } from "@/features/tasks/hooks/useDeleteComplet
 import { useTasks } from "@/features/tasks/hooks/useTasks"
 import { useUndoableDelete } from "@/features/tasks/hooks/useUndoableDelete";
 import { useTaskFilterStore } from "@/features/tasks/store";
-import { isDueToday, isOverdue, sortTasks } from "@/features/tasks/utils";
+import { sortTasks } from "@/features/tasks/utils";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -38,12 +38,6 @@ function TaskListPage() {
 
     const tasks = data.filter((task) => task.id !== pendingTask?.id);
     const doneCount = tasks.filter((task) => task.completed).length;
-    const urgentCount = tasks.filter((task) => isDueToday(task) || isOverdue(task)).length;
-
-    const greeting =
-        urgentCount > 0
-            ? `Ada ${urgentCount} tugas yang perlu kamu perhatikan hari ini.`
-            : "Tidak ada tugas yang mendesak hari ini.";
 
     const keyword = search.trim().toLowerCase();
 
@@ -68,12 +62,9 @@ function TaskListPage() {
     return (
         <section className="flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-                <div>
-                    <h1 className="text-2xl font-bold sm:text-3xl">
-                        Halo{user ? `, ${user.username}` : ""} 👋
-                    </h1>
-                    <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{greeting}</p>
-                </div>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    Halo{user ? `, ${user.username}` : ""}
+                </h1>
                 <Link
                     to="/tasks/new"
                     aria-label="Tambah tugas"

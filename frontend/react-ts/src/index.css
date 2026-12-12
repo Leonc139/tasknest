@@ -2,9 +2,45 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  Identitas visual TaskNest.
+  Seluruh komponen memakai kelas gray-* dan blue-* bawaan Tailwind, jadi cukup
+  menimpa nilainya di sini: abu dingin jadi netral hangat (tema "sarang"),
+  biru jadi indigo yang senada dengan ujung gradasi logo.
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-white: #fffefb;
+
+  --color-gray-50: #f7f5f1;
+  --color-gray-100: #efeae2;
+  --color-gray-200: #e6e0d6;
+  --color-gray-300: #d3ccc0;
+  --color-gray-400: #a59d90;
+  --color-gray-500: #7a7368;
+  --color-gray-600: #5e584e;
+  --color-gray-700: #433e36;
+  --color-gray-800: #2e2a24;
+  --color-gray-900: #1d1a16;
+  --color-gray-950: #14120f;
+
+  --color-blue-50: #eef2ff;
+  --color-blue-100: #e0e7ff;
+  --color-blue-200: #c7d2fe;
+  --color-blue-300: #a5b4fc;
+  --color-blue-400: #818cf8;
+  --color-blue-500: #6366f1;
+  --color-blue-600: #4f46e5;
+  --color-blue-700: #4338ca;
+  --color-blue-800: #3730a3;
+  --color-blue-900: #312e81;
+  --color-blue-950: #1e1b4b;
+}
+
 .rdp-root {
-  --rdp-accent-color: #2563eb;
-  --rdp-accent-background-color: #dbeafe;
+  --rdp-accent-color: #4f46e5;
+  --rdp-accent-background-color: #e0e7ff;
 }
 
 @supports (appearance: base-select) {
@@ -22,9 +58,9 @@
   .custom-select::picker(select) {
     margin-top: 4px;
     padding: 4px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6e0d6;
     border-radius: 8px;
-    background: white;
+    background: #fffefb;
     box-shadow: 0 10px 25px rgb(0 0 0 / 0.1);
   }
 
@@ -37,27 +73,27 @@
 
   .custom-select option:hover,
   .custom-select option:focus {
-    background: #eff6ff;
+    background: #eef2ff;
   }
 
   .custom-select option:checked {
-    color: #2563eb;
+    color: #4f46e5;
     font-weight: 600;
   }
 
   .dark .custom-select::picker(select) {
-    border-color: #374151;
-    background: #111827;
-    color: #f3f4f6;
+    border-color: #2e2a24;
+    background: #1d1a16;
+    color: #efeae2;
   }
 
   .dark .custom-select option:hover,
   .dark .custom-select option:focus {
-    background: #1f2937;
+    background: #2e2a24;
   }
 
   .dark .custom-select option:checked {
-    color: #60a5fa;
+    color: #818cf8;
   }
 }
 
@@ -68,6 +104,6 @@ html.dark {
 
 /* kalender */
 .dark .rdp-root {
-  --rdp-accent-color: #60a5fa;
-  --rdp-accent-background-color: #1e3a8a;
+  --rdp-accent-color: #818cf8;
+  --rdp-accent-background-color: #312e81;
 }
