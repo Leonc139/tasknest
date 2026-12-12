@@ -17,7 +17,7 @@ const PasswordInput = (props: PasswordInputProps) => {
                 type="button"
                 onClick={() => setVisible(!visible)}
                 aria-label={visible ? "Sembunyikan password" : "Tampilkan password"}
-                className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-gray-500 dark:text-gray-400"
+                className="absolute top-1/2 right-1.5 -translate-y-1/2 cursor-pointer rounded-md p-1.5 text-gray-500 dark:text-gray-400"
             >
                 <Icon aria-hidden="true" className="size-4" />
             </button>

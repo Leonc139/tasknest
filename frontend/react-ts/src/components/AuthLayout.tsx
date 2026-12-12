@@ -10,7 +10,7 @@ type AuthLayoutProps = {
 
 export default function AuthLayout({ title, subtitle, footer, children }: AuthLayoutProps) {
     return (
-        <div className="relative flex min-h-screen flex-col items-center justify-center bg-gray-50 px-4 py-10 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+        <main className="relative flex min-h-screen flex-col items-center justify-center bg-gray-50 px-4 py-10 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
             <div className="absolute top-4 right-4">
                 <ThemeToggle />
             </div>
@@ -31,6 +31,6 @@ export default function AuthLayout({ title, subtitle, footer, children }: AuthLa
 
                 <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">{footer}</p>
             </div>
-        </div>
+        </main>
     );
 }

@@ -2,12 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
-  Identitas visual TaskNest.
-  Seluruh komponen memakai kelas gray-* dan blue-* bawaan Tailwind, jadi cukup
-  menimpa nilainya di sini: abu dingin jadi netral hangat (tema "sarang"),
-  biru jadi indigo yang senada dengan ujung gradasi logo.
-*/
+/* Identitas visual: gray-* jadi netral hangat, blue-* jadi indigo (senada logo) */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
@@ -18,7 +13,7 @@
   --color-gray-200: #e6e0d6;
   --color-gray-300: #d3ccc0;
   --color-gray-400: #a59d90;
-  --color-gray-500: #7a7368;
+  --color-gray-500: #6b645a;
   --color-gray-600: #5e584e;
   --color-gray-700: #433e36;
   --color-gray-800: #2e2a24;
