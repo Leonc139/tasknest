@@ -9,21 +9,23 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - Daftar, masuk, dan keluar dengan akun
 - Setiap pengguna hanya melihat dan mengubah tugasnya sendiri
 - Tambah, centang, ubah, dan hapus tugas. Tugas yang baru dihapus bisa **diurungkan** selama 5 detik
-- **Catatan** pada setiap tugas, dan halaman detail yang menampilkan status, prioritas, tenggat, kategori, dan catatan
+- **Catatan** pada setiap tugas, dan halaman detail yang menampilkan status, prioritas, tenggat, kategori, dan catatan. Dari halaman detail, tugas bisa langsung **ditandai selesai**
 - **Kategori** buatan sendiri, berlaku per pengguna:
   - dipilih lewat kolom yang bisa dicari (*combobox*) dan bisa dipakai dengan keyboard
   - nama baru bisa diketik langsung di form tugas, dan baru dibuat saat tugas disimpan
   - tampil sebagai label di daftar dan detail, serta bisa dipakai untuk menyaring daftar
   - bisa diubah nama atau dihapus di halaman kelola kategori (tugas di dalamnya tidak ikut terhapus)
+- **Prioritas terlihat sekilas** lewat garis warna di tepi kartu tugas, dan dipilih di form lewat tiga tombol yang bisa dipakai dengan keyboard
 - **Tenggat waktu** dengan kalender pilih tanggal, dan penanda merah untuk tugas yang terlambat
 - **Ringkasan** jumlah tugas hari ini, terlambat, dan selesai
-- **Pencarian** judul, filter status (semua, belum selesai, selesai), prioritas, dan kategori, pengurutan (terbaru, tenggat terdekat, prioritas), serta tombol reset
+- **Pencarian** judul dan filter status (semua, belum selesai, selesai) selalu terlihat. Filter lanjutan (kategori, prioritas, dan pengurutan) dilipat di balik satu tombol yang menampilkan jumlah filter aktif, dengan tombol reset
 - Perubahan terasa langsung (*optimistic update*) dan dikembalikan bila gagal
 - Pemberitahuan singkat (*toast*) saat tugas atau kategori disimpan, diubah, dihapus, atau gagal diproses
 - Percobaan login yang gagal berulang dibatasi sementara
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
 - Hapus semua tugas yang selesai sekaligus, dengan konfirmasi
 - **Mode gelap** lewat tombol di header. Pilihan diingat di browser, dan ikut pengaturan sistem bila belum pernah memilih
+- Tampilan dengan identitas sendiri: palet netral hangat, aksen indigo yang senada dengan logo, dan huruf Plus Jakarta Sans
 
 ## Teknologi
 
@@ -115,6 +117,9 @@ Server Vercel berjalan di Linux, yang membedakan huruf besar dan kecil pada nama
 - **Menunda aksi yang belum bisa dibatalkan:** penghapusan tugas baru dikirim ke server setelah 5 detik, sehingga "urungkan" cukup membatalkan timer. Tugas yang masih menunggu ikut dihapus saat pengguna pindah halaman.
 - **React Context:** sistem toast dibuat sendiri (Provider, hook, dan tampilan terpisah) sehingga pesan bisa dipanggil dari halaman mana pun tanpa mengoper props.
 - **Mode gelap dengan Tailwind:** varian `dark:` diaktifkan lewat class di `<html>`, dan sebuah skrip kecil di `index.html` memasang class itu sebelum React dimuat supaya layar tidak berkedip putih. Kontrol bawaan browser ikut gelap lewat `color-scheme`, dan bagian yang tidak bisa diatur lewat Tailwind (kalender, dropdown) memakai CSS biasa.
+- **Identitas visual lewat satu file:** semua komponen memakai warna bawaan Tailwind, jadi cukup menimpa `gray-*` dan `blue-*` di `@theme` pada `index.css` untuk mengganti seluruh tampilan, tanpa menyentuh komponen.
+- **Komponen pembungkus:** halaman masuk dan daftar berbagi kerangka yang sama lewat `children` (`AuthLayout`), sehingga perubahan tampilan cukup dilakukan di satu tempat.
+- **Aksesibilitas bukan hanya tampilan:** pilihan prioritas di form berupa kotak radio yang disembunyikan secara visual (`sr-only`) sehingga tetap bisa dipakai dengan keyboard dan pembaca layar. Informasi yang hanya berupa warna diberi teks cadangan.
 
 ## Rencana berikutnya
 
