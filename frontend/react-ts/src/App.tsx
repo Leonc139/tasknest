@@ -3,12 +3,15 @@ import Layout from "@/components/Layout"
 import ProtectedRoute from "@/components/ProtectedRoute"
 import LoginPage from "@/pages/Auth/LoginPage"
 import RegisterPage from "@/pages/Auth/RegisterPage"
-import CategoriesPage from "@/pages/Category/CategoriesPage"
 import NotFoundPage from "@/pages/NotFoundPage"
-import TaskDetailPage from "@/pages/Task/TaskDetailPage"
-import TaskFormPage from "@/pages/Task/TaskFormPage"
-import TaskListPage from "@/pages/Task/TaskListPage"
+import { lazy } from "react"
 import { Route, Routes } from "react-router"
+
+// dimuat saat dibutuhkan, bukan di awal
+const CategoriesPage = lazy(() => import("@/pages/Category/CategoriesPage"))
+const TaskDetailPage = lazy(() => import("@/pages/Task/TaskDetailPage"))
+const TaskFormPage = lazy(() => import("@/pages/Task/TaskFormPage"))
+const TaskListPage = lazy(() => import("@/pages/Task/TaskListPage"))
 
 function App() {
   return (
@@ -18,7 +21,7 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
       </Route>
-      
+
       <Route element={<Layout />}>
         {/* nanti harus login */}
         <Route element={<ProtectedRoute />}>

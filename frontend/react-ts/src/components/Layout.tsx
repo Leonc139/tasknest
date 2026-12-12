@@ -1,8 +1,10 @@
 import Button from "@/components/ui/button/Button";
+import LoadingState from "@/components/ui/LoadingState";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { LogOut } from "lucide-react";
+import { Suspense } from "react";
 import { Link, Outlet } from "react-router"
 
 const container = "mx-auto w-full max-w-3xl px-4";
@@ -53,7 +55,9 @@ function Layout() {
                 </div>
             </header>
             <main className={`${container} py-4`}>
-                <Outlet />
+                <Suspense fallback={<LoadingState />}>
+                    <Outlet />
+                </Suspense>
             </main>
         </div>
     )
