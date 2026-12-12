@@ -25,7 +25,10 @@ Aplikasi pengelola tugas dengan akun pengguna. Setiap orang punya daftar tugasny
 - Tampilan rapi di layar HP, dengan form tambah dan ubah di halaman sendiri
 - Hapus semua tugas yang selesai sekaligus, dengan konfirmasi
 - **Mode gelap** lewat tombol di header. Pilihan diingat di browser, dan ikut pengaturan sistem bila belum pernah memilih
-- Tampilan dengan identitas sendiri: palet netral hangat, aksen indigo yang senada dengan logo, dan huruf Plus Jakarta Sans
+- Tampilan dengan identitas sendiri: palet netral hangat, aksen indigo yang senada dengan logo, dan huruf Plus Jakarta Sans (dipasang dari server sendiri, bukan dari Google Fonts)
+- **Bisa dipasang sebagai aplikasi (PWA)** di laptop dan HP, dengan ikon sendiri dan tampilan tanpa bilah alamat. Kerangka halaman tetap terbuka saat tidak ada internet, sedangkan data tugas tetap butuh koneksi
+- **Pratinjau tautan** (Open Graph) berupa gambar dan deskripsi saat alamat dibagikan lewat WhatsApp atau media sosial
+- Halaman dimuat per bagian (*code-splitting*), sehingga file utama turun dari 551 kB ke 441 kB
 
 ## Teknologi
 
@@ -120,7 +123,12 @@ Server Vercel berjalan di Linux, yang membedakan huruf besar dan kecil pada nama
 - **Identitas visual lewat satu file:** semua komponen memakai warna bawaan Tailwind, jadi cukup menimpa `gray-*` dan `blue-*` di `@theme` pada `index.css` untuk mengganti seluruh tampilan, tanpa menyentuh komponen.
 - **Komponen pembungkus:** halaman masuk dan daftar berbagi kerangka yang sama lewat `children` (`AuthLayout`), sehingga perubahan tampilan cukup dilakukan di satu tempat.
 - **Aksesibilitas bukan hanya tampilan:** pilihan prioritas di form berupa kotak radio yang disembunyikan secara visual (`sr-only`) sehingga tetap bisa dipakai dengan keyboard dan pembaca layar. Informasi yang hanya berupa warna diberi teks cadangan.
+- **PWA:** manifest dan service worker (`vite-plugin-pwa`) membuat situs bisa dipasang. Permintaan ke `/api` sengaja dikecualikan dari cache, supaya data tugas tidak pernah basi. PWA hanya aktif pada hasil build, bukan di server pengembangan, dan tidak ditawarkan di mode Incognito.
+- **Audit Lighthouse:** kontras warna, tautan yang hanya berbeda lewat warna, landmark `<main>`, ukuran target sentuh, meta description, dan `robots.txt` diperbaiki dari temuan audit. Rewrite Vercel sempat membuat `robots.txt` mengembalikan HTML, jadi perlu dikecualikan.
+- **Kecepatan muat:** font dipasang sendiri agar tidak menunda render, dan halaman dipecah dengan `React.lazy` dan `Suspense`, sehingga pengunjung hanya mengunduh kode halaman yang dibuka.
+- **Pratinjau tautan:** Open Graph butuh alamat gambar yang lengkap (`https://...`), dan WhatsApp menyimpan hasilnya di cache, jadi gambar harus sudah online sebelum tautan dibagikan.
 
 ## Rencana berikutnya
 
-- Pemasangan sebagai aplikasi (PWA)
+- Ganti password dan hapus akun
+- Subtugas pada setiap tugas
