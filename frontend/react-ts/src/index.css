@@ -4,7 +4,7 @@
 
 /* Identitas visual: gray-* jadi netral hangat, blue-* jadi indigo (senada logo) */
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-white: #fffefb;
 
