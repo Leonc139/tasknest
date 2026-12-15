@@ -1,9 +1,10 @@
 import { Router } from "express";
-import { loginSchema, registerSchema } from "../schema";
-import { findUserByEmail, insertUser, userExists } from "../storage/users";
+import { changePasswordSchema, loginSchema, registerSchema } from "../schema";
+import { findPasswordHashById, findUserByEmail, insertUser, updatePassword, userExists } from "../storage/users";
 import { verifyPassword } from "../lib/password";
-import { createSession, deleteSession, findUserBySession } from "../storage/sessions";
+import { createSession, deleteOtherSessions, deleteSession, findUserBySession } from "../storage/sessions";
 import { clearAttempts, countRecentAttempt, MAX_ATTEMPTS, recordFailedAttempt } from "../storage/loginAttempts";
+import { requireAuth } from "../middleware/requireAuth";
 
 export function createAuthRouter() {
     const router = Router();
@@ -88,6 +89,35 @@ export function createAuthRouter() {
         }
 
         res.status(200).json(user);
+    })
+
+    router.put("/password", requireAuth, async (req, res) => {
+        const result = changePasswordSchema.safeParse(req.body);
+
+        if (!result.success) {
+            res.status(400).json({ message: "Data tidak valid" })
+            return;
+        }
+
+        const { currentPassword, newPassword } = result.data;
+        const userId = res.locals.userId;
+        const hash = await findPasswordHashById(userId);
+        
+        if (!hash || !verifyPassword(currentPassword, hash)) {
+            res.status(401).json({ message: "Password lama salah" });
+            return;
+        }
+
+        if (currentPassword === newPassword) {
+            res.status(400).json({ message: "Password baru harus berbeda" });
+            return;
+        }
+
+        await updatePassword(userId, newPassword);
+
+        await deleteOtherSessions(userId, req.cookies.session_id);
+
+        res.status(204).send();
     })
 
     return router;

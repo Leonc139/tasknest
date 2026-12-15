@@ -11,6 +11,7 @@ import Textarea from "@/components/ui/Textarea";
 import { priorityChoiceStyles, priorityDots, priorityLabels } from "@/features/tasks/constants";
 import { taskFormSchema, taskSchema, type TaskFormValues } from "@/features/tasks/schema";
 import CategoryField from "@/features/categories/components/CategoryField";
+import FormAlert from "@/components/ui/FormAlert";
 
 const priorityOptions = taskSchema.shape.priority.options;
 
@@ -142,11 +143,7 @@ export default function TaskForm({
                 )}
             </FormField>
 
-            {error && (
-                <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-600 dark:bg-red-950 dark:text-red-300">
-                    {error}
-                </p>
-            )}
+            {error && <FormAlert>{error}</FormAlert>}
 
             <div className="flex gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
                 <Button type="submit" disabled={isPending} className="flex-1 sm:flex-none">

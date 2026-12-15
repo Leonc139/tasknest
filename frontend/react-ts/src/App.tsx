@@ -12,6 +12,7 @@ const CategoriesPage = lazy(() => import("@/pages/Category/CategoriesPage"))
 const TaskDetailPage = lazy(() => import("@/pages/Task/TaskDetailPage"))
 const TaskFormPage = lazy(() => import("@/pages/Task/TaskFormPage"))
 const TaskListPage = lazy(() => import("@/pages/Task/TaskListPage"))
+const ChangePasswordPage = lazy(() => import("@/pages/Account/ChangePasswordPage"))
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
           <Route path="/tasks/:id" element={<TaskDetailPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
+          <Route path="/account/password" element={<ChangePasswordPage />} />
         </Route>
 
         {/* alamat tidak dikenal */}

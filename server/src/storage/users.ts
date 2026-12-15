@@ -42,3 +42,21 @@ export async function findUserByEmail(email: string) {
 
     return userRowSchema.parse(row);
 }
+
+export async function findPasswordHashById(id: number) {
+    const result = await db.execute({
+        sql: "SELECT password_hash FROM users WHERE id = ?",
+        args: [id]
+    })
+    const row = result.rows[0];
+    if (!row) return undefined
+
+    return z.string().parse(row.password_hash);
+}
+
+export async function updatePassword(id: number, newPassword: string) {
+    await db.execute({
+        sql: "UPDATE users SET password_hash = ? WHERE id = ?",
+        args: [hashPassword(newPassword), id]
+    })
+}

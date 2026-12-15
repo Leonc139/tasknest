@@ -46,3 +46,11 @@ export async function findUserBySession(id: string) {
 
     return sessionUserSchema.parse(row);
 }
+
+export async function deleteOtherSessions(userId: number, keepSessionId: string) {
+    await db.execute({
+        sql: "DELETE FROM sessions WHERE user_id = ? AND id != ?",
+        args: [userId, keepSessionId],
+    });
+
+}

@@ -1,5 +1,6 @@
 import AuthLayout from "@/components/AuthLayout";
 import Button from "@/components/ui/button/Button";
+import FormAlert from "@/components/ui/FormAlert";
 import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
 import PasswordInput from "@/components/ui/PasswordInput";
@@ -60,11 +61,7 @@ export default function RegisterPage() {
                     )}
                 </FormField>
 
-                {error && (
-                    <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
-                        {error.message}
-                    </p>
-                )}
+                {error && <FormAlert>{error.message}</FormAlert>}
 
                 <Button type="submit" disabled={isPending}>
                     {isPending ? "Memproses..." : "Daftar"}

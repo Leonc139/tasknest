@@ -10,7 +10,7 @@ export const taskSchema = z.object({
     dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal tidak valid").nullable(),
     description: z.string().max(500, "Maksimal 500 karakter").nullable(),
     categoryId: z.number().int().nullable(),
-});
+})
 
 export const registerSchema = z.object({
     username: z.string().min(3),
@@ -28,6 +28,11 @@ export const categorySchema = z.object({
     name: z.string().trim().min(1, "Nama kategori wajib diisi").max(30, "Maksimal 30 karakter")
 })
 
+export const changePasswordSchema = z.object({
+    currentPassword: z.string().min(1),
+    newPassword: z.string().min(8)
+})
+
 export const createTaskSchema = taskSchema.omit({ id: true })
 export const createCategorySchema = categorySchema.omit({ id: true })
 
@@ -36,4 +41,6 @@ export type Task = z.infer<typeof taskSchema>
 export type CreateTaskInput = z.infer<typeof createTaskSchema>
 export type RegisterInput = z.infer<typeof registerSchema>
 
-export type Category = z.infer<typeof categorySchema>;
+export type ChangePassword = z.infer<typeof changePasswordSchema>
+
+export type Category = z.infer<typeof categorySchema>

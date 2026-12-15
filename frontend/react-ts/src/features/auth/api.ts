@@ -1,4 +1,4 @@
-import { userSchema, type LoginInput, type RegisterInput, type User } from "@/features/auth/schema";
+import { userSchema, type ChangePasswordInput, type LoginInput, type RegisterInput, type User } from "@/features/auth/schema";
 import { errorMessage, request } from "@/lib/request";
 
 const AUTH_URL = `${import.meta.env.VITE_API_URL}/auth`
@@ -52,4 +52,18 @@ export async function getMe(): Promise<User | null> {
     const data = await response.json()
 
     return userSchema.parse(data)
+}
+
+export async function changePassword(input: ChangePasswordInput): Promise<void> {
+    const { currentPassword, newPassword } = input;
+
+    const response = await request(`${AUTH_URL}/password`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ currentPassword, newPassword }),
+    });
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal mengganti password"))
 }

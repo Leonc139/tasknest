@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { DayPicker } from "@daypicker/react";
 import { id } from "@daypicker/react/locale/id";
 import "@daypicker/react/style.css";
 import { CalendarDays } from "lucide-react";
 import { displayDate, formatDate, parseDate } from "@/lib/date";
+import { useDismiss } from "@/lib/useDismiss";
 
 type DatePickerProps = {
     value: string;
@@ -19,23 +20,7 @@ export default function DatePicker({ value, onChange, disablePast, ...fieldprops
     const wrapperRef = useRef<HTMLDivElement>(null);
 
     // tutup kalau klik di luar atau tekan Escape
-    useEffect(() => {
-        if (!open) return;
-
-        const onClickOutside = (event: MouseEvent) => {
-            if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
-        }
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setOpen(false);
-        }
-
-        document.addEventListener("mousedown", onClickOutside);
-        document.addEventListener("keydown", onKeyDown);
-        return () => {
-            document.removeEventListener("mousedown", onClickOutside);
-            document.removeEventListener("keydown", onKeyDown);
-        }
-    }, [open])
+    useDismiss(open, wrapperRef, () => setOpen(false), () => setOpen(false));
 
     return (
         <div ref={wrapperRef} className="relative">
