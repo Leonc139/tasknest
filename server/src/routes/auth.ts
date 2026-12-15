@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { changePasswordSchema, loginSchema, registerSchema } from "../schema";
-import { findPasswordHashById, findUserByEmail, insertUser, updatePassword, userExists } from "../storage/users";
+import { changePasswordSchema, deleteAccountSchema, loginSchema, registerSchema } from "../schema";
+import { deleteAccount, findPasswordHashById, findUserByEmail, insertUser, updatePassword, userExists } from "../storage/users";
 import { verifyPassword } from "../lib/password";
 import { createSession, deleteOtherSessions, deleteSession, findUserBySession } from "../storage/sessions";
 import { clearAttempts, countRecentAttempt, MAX_ATTEMPTS, recordFailedAttempt } from "../storage/loginAttempts";
@@ -10,6 +10,7 @@ export function createAuthRouter() {
     const router = Router();
 
     router.post("/register", async (req, res) => {
+        // memeriksa isi body: apakah bentuknya sesuai schema
         const result = registerSchema.safeParse(req.body);
 
         if (!result.success) {
@@ -102,7 +103,7 @@ export function createAuthRouter() {
         const { currentPassword, newPassword } = result.data;
         const userId = res.locals.userId;
         const hash = await findPasswordHashById(userId);
-        
+
         if (!hash || !verifyPassword(currentPassword, hash)) {
             res.status(401).json({ message: "Password lama salah" });
             return;
@@ -116,6 +117,29 @@ export function createAuthRouter() {
         await updatePassword(userId, newPassword);
 
         await deleteOtherSessions(userId, req.cookies.session_id);
+
+        res.status(204).send();
+    })
+
+    router.delete("/account", requireAuth, async (req, res) => {
+        const result = deleteAccountSchema.safeParse(req.body);
+
+        if (!result.success) {
+            res.status(400).json({ message: "Data tidak valid" })
+            return;
+        }
+
+        const { password } = result.data;
+        const userId = res.locals.userId;
+        const hash = await findPasswordHashById(userId);
+
+        if (!hash || !verifyPassword(password, hash)) {
+            res.status(401).json({ message: "Password salah" });
+            return;
+        }
+
+        await deleteAccount(userId);
+        res.clearCookie("session_id");
 
         res.status(204).send();
     })

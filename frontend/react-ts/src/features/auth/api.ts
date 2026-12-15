@@ -1,4 +1,4 @@
-import { userSchema, type ChangePasswordInput, type LoginInput, type RegisterInput, type User } from "@/features/auth/schema";
+import { userSchema, type ChangePasswordInput, type DeleteAccountInput, type LoginInput, type RegisterInput, type User } from "@/features/auth/schema";
 import { errorMessage, request } from "@/lib/request";
 
 const AUTH_URL = `${import.meta.env.VITE_API_URL}/auth`
@@ -67,3 +67,15 @@ export async function changePassword(input: ChangePasswordInput): Promise<void> 
 
     if (!response.ok) throw new Error(await errorMessage(response, "Gagal mengganti password"))
 }
+
+export async function deleteAccount(input: DeleteAccountInput): Promise<void> {
+    const response = await request(`${AUTH_URL}/account`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(input),
+    });
+
+    if (!response.ok) throw new Error(await errorMessage(response, "Gagal menghapus akun"))
+}   

@@ -33,6 +33,8 @@ export const changePasswordSchema = z.object({
     newPassword: z.string().min(8)
 })
 
+export const deleteAccountSchema = z.object({ password: z.string().min(1) })
+
 export const createTaskSchema = taskSchema.omit({ id: true })
 export const createCategorySchema = categorySchema.omit({ id: true })
 
@@ -42,5 +44,6 @@ export type CreateTaskInput = z.infer<typeof createTaskSchema>
 export type RegisterInput = z.infer<typeof registerSchema>
 
 export type ChangePassword = z.infer<typeof changePasswordSchema>
+export type DeleteAccount = z.infer<typeof deleteAccountSchema>
 
 export type Category = z.infer<typeof categorySchema>

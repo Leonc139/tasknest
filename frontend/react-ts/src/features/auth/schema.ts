@@ -26,7 +26,10 @@ export const changePasswordSchema = z.object({
     path: ["confirmPassword"]
 })
 
+export const deleteAccountSchema = z.object({ password: z.string().min(1, "Password wajib diisi") })
+
 export type User = z.infer<typeof userSchema>
 export type RegisterInput = z.infer<typeof registerSchema>
 export type LoginInput = z.infer<typeof loginSchema>
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
+export type DeleteAccountInput = z.infer<typeof deleteAccountSchema>

@@ -1,14 +1,17 @@
+import DeleteAccountDialog from "@/components/ui/DeleteAccountDialog";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useDismiss } from "@/lib/useDismiss";
-import { ChevronDown, KeyRound, LogOut } from "lucide-react";
+import { ChevronDown, KeyRound, LogOut, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 
-const itemClasses =
-    "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-60 dark:text-gray-200 dark:hover:bg-gray-800";
+const itemBase = "flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm disabled:opacity-60";
+const itemClasses = `${itemBase} text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800`;
+const dangerClasses = `${itemBase} text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950`;
 
 export default function UserMenu({ username }: { username: string }) {
     const [open, setOpen] = useState(false);
+    const [confirmOpen, setConfirmOpen] = useState(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const { mutate: logout, isPending } = useLogout();
@@ -59,8 +62,21 @@ export default function UserMenu({ username }: { username: string }) {
                         <LogOut aria-hidden="true" className="size-4" />
                         {isPending ? "Keluar..." : "Keluar"}
                     </button>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setOpen(false);
+                            setConfirmOpen(true);
+                        }}
+                        className={dangerClasses}
+                    >
+                        <Trash2 aria-hidden="true" className="size-4" />
+                        Hapus akun
+                    </button>
                 </div>
             )}
+
+            <DeleteAccountDialog open={confirmOpen} onClose={() => setConfirmOpen(false)} />
         </div>
     )
 }
