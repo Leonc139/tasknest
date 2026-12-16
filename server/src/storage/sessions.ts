@@ -13,7 +13,7 @@ export async function createSession(userId: number) {
     const id = crypto.randomBytes(32).toString("hex");
     const expiresAt = Date.now() + SESSION_DURATION;
 
-    db.execute({
+    await db.execute({
         sql: "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)",
         args: [id, userId, expiresAt],
     });

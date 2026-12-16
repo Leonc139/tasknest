@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { categoryNameTaken, createCategory, deleteCategory, listCategories, updateCategory } from "../storage/categories";
 import { createCategorySchema } from "../schema";
+import { parseId } from "../lib/parseId";
 
 export default function createCategoriesRouter() {
     const router = Router();
@@ -24,7 +25,12 @@ export default function createCategoriesRouter() {
     });
 
     router.delete("/:id", async (req, res) => {
-        const categoryId = Number(req.params.id);
+        const categoryId = parseId(req.params.id);
+
+        if (categoryId === undefined) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
 
         const removed = await deleteCategory(categoryId, res.locals.userId);
 
@@ -37,7 +43,12 @@ export default function createCategoriesRouter() {
     });
 
     router.patch("/:id", async (req, res) => {
-        const categoryId = Number(req.params.id);
+        const categoryId = parseId(req.params.id);
+
+        if (categoryId === undefined) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
 
         const result = createCategorySchema.safeParse(req.body)
         if (!result.success) {

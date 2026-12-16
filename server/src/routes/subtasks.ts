@@ -1,15 +1,16 @@
 import { Router } from "express";
 import { updateSubtaskSchema } from "../schema";
 import { removeSubtask, updateSubtask } from "../storage/subtasks";
+import { parseId } from "../lib/parseId";
 
 export default function createSubtasksRouter() {
     const router = Router();
 
     router.patch("/:id", async (req, res) => {
-        const id = Number(req.params.id);
+        const id = parseId(req.params.id);
         const userId = res.locals.userId;
 
-        if (!Number.isInteger(id)) {
+        if (id === undefined) {
             res.status(404).json({ message: "Data tidak ditemukan" })
             return;
         }
@@ -31,10 +32,10 @@ export default function createSubtasksRouter() {
     });
 
     router.delete("/:id", async (req, res) => {
-        const id = Number(req.params.id);
+        const id = parseId(req.params.id);
         const userId = res.locals.userId;
 
-        if (!Number.isInteger(id)) {
+        if (id === undefined) {
             res.status(404).json({ message: "Data tidak ditemukan" })
             return;
         }
