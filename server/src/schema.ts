@@ -35,15 +35,31 @@ export const changePasswordSchema = z.object({
 
 export const deleteAccountSchema = z.object({ password: z.string().min(1) })
 
+export const subtaskSchema = z.object({
+    id: z.number(),
+    taskId: z.number(),
+    title: z.string().trim().min(1).max(100),
+    completed: z.boolean(),
+})
+
 export const createTaskSchema = taskSchema.omit({ id: true })
 export const createCategorySchema = categorySchema.omit({ id: true })
+export const createSubtaskSchema = subtaskSchema.pick({ title: true })
 
+
+// title dan completed keduanya boleh dikirim sendiri-sendiri, tapi tidak boleh ada isian lain
+export const updateSubtaskSchema = subtaskSchema.pick({ title: true, completed: true }).partial()
+
+/* TYPE */
 export type Task = z.infer<typeof taskSchema>
-
+export type TaskWithProgress = Task & { subtaskCount: number, subtaskDone: number }
 export type CreateTaskInput = z.infer<typeof createTaskSchema>
-export type RegisterInput = z.infer<typeof registerSchema>
 
+export type RegisterInput = z.infer<typeof registerSchema>
 export type ChangePassword = z.infer<typeof changePasswordSchema>
 export type DeleteAccount = z.infer<typeof deleteAccountSchema>
 
 export type Category = z.infer<typeof categorySchema>
+
+export type Subtask = z.infer<typeof subtaskSchema>
+export type CreateSubtaskInput = z.infer<typeof createSubtaskSchema>

@@ -6,7 +6,7 @@ import type { Task } from "@/features/tasks/schema";
 import { isOverdue } from "@/features/tasks/utils";
 import { displayDate } from "@/lib/date";
 import clsx from "clsx";
-import { Trash2 } from "lucide-react";
+import { ListChecks, Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
 type TaskItemProps = {
@@ -59,6 +59,14 @@ const TaskItem = ({ task, onDelete }: TaskItemProps) => {
                             <span className="sr-only sm:hidden">Prioritas {priorityLabels[task.priority].toLowerCase()}</span>
 
                             <CategoryBadge categoryId={task.categoryId} />
+
+                            {(task.subtaskCount ?? 0) > 0 && (
+                                <span className="inline-flex items-center gap-1 text-xs whitespace-nowrap text-gray-500 sm:text-sm dark:text-gray-400">
+                                    <ListChecks aria-hidden="true" className="size-3.5" />
+                                    {task.subtaskDone}/{task.subtaskCount}
+                                    <span className="sr-only">langkah selesai</span>
+                                </span>
+                            )}
                         </div>
                     </div>
 

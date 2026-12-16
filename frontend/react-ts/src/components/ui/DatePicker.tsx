@@ -30,7 +30,7 @@ export default function DatePicker({ value, onChange, disablePast, ...fieldprops
                 aria-haspopup="dialog"
                 aria-expanded={open}
                 onClick={() => setOpen(!open)}
-                className="flex w-full cursor-pointer items-center justify-between rounded-md border border-gray-300 bg-white px-3 py-2 text-left outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 aria-invalid:border-red-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-blue-900"
+                className="flex w-full cursor-pointer items-center justify-between rounded-md border border-gray-300 bg-white px-3 py-1.5 text-left outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 aria-invalid:border-red-500 dark:border-gray-700 dark:bg-gray-900 dark:focus:ring-blue-900"
             >
                 <span className={value ? "" : "text-gray-400 dark:text-gray-500"}>
                     {value ? displayDate(value) : "Pilih tanggal"}

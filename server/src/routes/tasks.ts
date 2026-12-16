@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { createTaskSchema } from "../schema";
-import { insertTask, listTasks, removeCompletedTasks, removeTask, updateTask } from "../storage/tasks";
+import { createSubtaskSchema, createTaskSchema } from "../schema";
+import { insertTask, listTasks, removeCompletedTasks, removeTask, taskBelongsToUser, updateTask } from "../storage/tasks";
 import { categoryBelongsToUser } from "../storage/categories";
+import { insertSubtask, listSubtasks } from "../storage/subtasks";
 
 // kategori kosong (null atau tidak dikirim) selalu sah; kalau ada isinya, harus milik pengguna ini
 async function isCategoryAllowed(categoryId: number | null | undefined, userId: number): Promise<boolean> {
@@ -78,6 +79,48 @@ export default function createTasksRouter() {
 
         res.status(200).json(updatedTask)
     });
+
+    router.get("/:id/subtasks", async (req, res) => {
+        const taskId = Number(req.params.id);
+        const userId = res.locals.userId;
+
+        if (!Number.isInteger(taskId)) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
+
+        if (!(await taskBelongsToUser(taskId, userId))) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
+
+        res.json(await listSubtasks(taskId, userId))
+    })
+
+    router.post("/:id/subtasks", async (req, res) => {
+        const taskId = Number(req.params.id);
+        const userId = res.locals.userId;
+
+        if (!Number.isInteger(taskId)) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
+
+        if (!(await taskBelongsToUser(taskId, userId))) {
+            res.status(404).json({ message: "Data tidak ditemukan" })
+            return;
+        }
+
+        const result = createSubtaskSchema.safeParse(req.body);
+        if (!result.success) {
+            res.status(400).json({ message: "Data tidak valid" })
+            return;
+        }
+
+        const subtask = await insertSubtask(taskId, userId, result.data.title);
+
+        res.status(201).json(subtask)
+    })
 
     return router;
 }

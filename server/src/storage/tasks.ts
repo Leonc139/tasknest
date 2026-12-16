@@ -1,4 +1,4 @@
-import { CreateTaskInput, Task, taskSchema } from "../schema";
+import { CreateTaskInput, Task, taskSchema, TaskWithProgress } from "../schema";
 import db from "../db";
 
 function toTask(row: Record<string, unknown>): Task {
@@ -14,13 +14,20 @@ function toTask(row: Record<string, unknown>): Task {
 }
 
 // FROM DB
-export async function listTasks(userId: number): Promise<Task[]> {
+export async function listTasks(userId: number): Promise<TaskWithProgress[]> {
     const result = await db.execute({
-        sql: "SELECT * FROM tasks WHERE user_id = ?",
+        sql: `SELECT tasks.*,
+                    (SELECT COUNT(*) FROM subtasks WHERE subtasks.task_id = tasks.id) AS subtask_count,
+                    (SELECT COUNT(*) FROM subtasks WHERE subtasks.task_id = tasks.id AND subtasks.completed = 1) AS subtask_done
+                FROM tasks WHERE user_id = ?`,
         args: [userId],
     });
 
-    return result.rows.map(toTask);
+    return result.rows.map((row) => ({
+        ...toTask(row),
+        subtaskCount: Number(row.subtask_count),
+        subtaskDone: Number(row.subtask_done),
+    }));
 }
 
 export async function insertTask(data: CreateTaskInput, userId: number): Promise<Task> {
@@ -52,21 +59,43 @@ export async function updateTask(id: number, data: Partial<CreateTaskInput>, use
 }
 
 export async function removeTask(id: number, userId: number): Promise<boolean> {
-    const result = await db.execute({
-        sql: "DELETE FROM tasks WHERE id = ? AND user_id = ?",
-        args: [id, userId],
-    });
+    const result = await db.batch([
+        {
+            sql: "DELETE FROM subtasks WHERE task_id = ? AND user_id = ?",
+            args: [id, userId],
+        },
+        {
+            sql: "DELETE FROM tasks WHERE id = ? AND user_id = ?",
+            args: [id, userId],
+        },
+    ], "write");
 
-    return result.rowsAffected > 0;
+    return result[1].rowsAffected > 0;
 
 }
 
 export async function removeCompletedTasks(userId: number): Promise<number> {
+    const result = await db.batch([
+        {
+            // subtugas dulu, selagi tugas selesainya masih ada untuk dicari
+            sql: "DELETE FROM subtasks WHERE user_id = ? AND task_id IN (SELECT id FROM tasks WHERE completed = 1 AND user_id = ?)",
+            args: [userId, userId],
+        },
+        {
+            sql: "DELETE FROM tasks WHERE completed = 1 AND user_id = ?",
+            args: [userId],
+        },
+    ], "write");
+
+    return result[1].rowsAffected;
+}
+
+export async function taskBelongsToUser(id: number, userId: number): Promise<boolean> {
     const result = await db.execute({
-        sql: "DELETE FROM tasks WHERE completed = 1 AND user_id = ?",
-        args: [userId],
+        sql: "SELECT id FROM tasks WHERE id = ? AND user_id = ?",
+        args: [id, userId]
     });
 
-    return result.rowsAffected;
-
+    // kembalikan true kalau ada barisnya
+    return result.rows.length > 0;
 }

@@ -53,6 +53,16 @@ export async function initDb() {
             UNIQUE (user_id, name COLLATE NOCASE)
         )    
     `)
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS subtasks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            task_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            completed INTEGER NOT NULL DEFAULT 0
+        )
+    `);
 }
 
 export default db;

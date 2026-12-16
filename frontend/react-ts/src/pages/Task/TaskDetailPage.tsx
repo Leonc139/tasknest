@@ -12,6 +12,7 @@ import { isOverdue } from "@/features/tasks/utils";
 import { displayDate } from "@/lib/date";
 import { buttonClasses } from "@/components/ui/button/buttonClasses";
 import CategoryBadge from "@/features/categories/components/CategoryBadge";
+import SubtaskList from "@/features/subtasks/components/SubtaskList";
 
 function TaskDetailPage() {
     const { id } = useParams();
@@ -120,6 +121,8 @@ function TaskDetailPage() {
                         <p className="mt-2 text-sm text-gray-400 dark:text-gray-500">Tidak ada catatan.</p>
                     )}
                 </div>
+
+                <SubtaskList taskId={task.id} />
 
                 {/* Aksi cepat */}
                 <div className="border-t border-gray-100 bg-gray-50 p-4 sm:px-5 dark:border-gray-800 dark:bg-gray-950/50">

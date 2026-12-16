@@ -68,6 +68,7 @@ export async function deleteAccount(userId: number) {
         { sql: "DELETE FROM sessions WHERE user_id = ?", args: [userId] },
         // cari email milik pengguna dengan id ini, lalu hapus semua catatan percobaan login atas email itu
         { sql: "DELETE FROM login_attempts WHERE email = (SELECT email FROM users WHERE id = ?)", args: [userId] },
+        { sql: "DELETE FROM subtasks WHERE user_id = ?", args: [userId] },
         { sql: "DELETE FROM users WHERE id = ?", args: [userId] }
     ], "write")
 }

@@ -17,7 +17,9 @@ export const taskSchema = z.object({
     priority: z.enum(["low", "medium", "high"]),
     dueDate: dueDateSchema,
     description: descriptionSchema,
-    categoryId: z.number().int().nullable()
+    categoryId: z.number().int().nullable(),
+    subtaskCount: z.number().optional(),
+    subtaskDone: z.number().optional()
 });
 
 export const taskFormSchema = taskSchema
