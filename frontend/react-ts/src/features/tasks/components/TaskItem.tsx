@@ -1,12 +1,11 @@
-import Badge from "@/components/ui/Badge";
-import CategoryBadge from "@/features/categories/components/CategoryBadge";
-import { priorityBorders, priorityLabels } from "@/features/tasks/constants";
+import ProgressRing from "@/components/ui/ProgressRing";
+import { useCategories } from "@/features/categories/hooks/useCategories";
+import { priorityLabels, priorityTexts } from "@/features/tasks/constants";
 import { useToggleTask } from "@/features/tasks/hooks/useToggleTask";
 import type { Task } from "@/features/tasks/schema";
-import { isOverdue } from "@/features/tasks/utils";
-import { displayDate } from "@/lib/date";
+import { dueLabel, isOverdue } from "@/features/tasks/utils";
 import clsx from "clsx";
-import { ListChecks, Trash2 } from "lucide-react";
+import { CalendarDays, Check, Flag, Tag, Trash2 } from "lucide-react";
 import { Link } from "react-router";
 
 type TaskItemProps = {
@@ -14,72 +13,85 @@ type TaskItemProps = {
     onDelete: (id: number) => void
 }
 
+const metaClasses = "inline-flex items-center gap-1.5 whitespace-nowrap";
+
 const TaskItem = ({ task, onDelete }: TaskItemProps) => {
     const { mutate, error: toggleError } = useToggleTask();
+    const { data: categories = [] } = useCategories();
 
     const errorMessage = toggleError?.message;
 
     const overdue = isOverdue(task)
+    const due = dueLabel(task)
+    const category = categories.find((item) => item.id === task.categoryId);
 
     return (
         <div>
             <div
                 className={clsx(
-                    "flex items-center gap-3 rounded-xl border border-l-4 border-gray-200 bg-white px-4 py-3 shadow-sm transition hover:shadow-md dark:border-gray-800 dark:bg-gray-900",
-                    priorityBorders[task.priority],
+                    "flex items-center gap-2.5 rounded-2xl border border-transparent bg-white px-3 py-3 shadow-sm transition hover:shadow-md sm:gap-3.5 sm:px-4 sm:py-3.5 dark:border-gray-800 dark:bg-gray-900",
+                    task.completed && "opacity-60",
                 )}
             >
-                <input
-                    type="checkbox"
-                    aria-label={`Tandai ${task.title}`}
-                    checked={task.completed}
-                    onChange={() => mutate({ id: task.id, completed: !task.completed })}
-                    className="size-5 cursor-pointer accent-blue-600"
-                />
+                <span className="relative inline-flex size-6 shrink-0">
+                    <input
+                        type="checkbox"
+                        aria-label={`Tandai ${task.title}`}
+                        checked={task.completed}
+                        onChange={() => mutate({ id: task.id, completed: !task.completed })}
+                        className={clsx(
+                            "peer size-6 cursor-pointer appearance-none rounded-full border-2 focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:outline-none",
+                            task.completed ? "border-gray-400 bg-gray-400 dark:border-gray-600 dark:bg-gray-600" : "border-gray-300 hover:border-blue-600 dark:border-gray-600 dark:hover:border-blue-400",
+                        )}
+                    />
+                    <Check aria-hidden="true" strokeWidth={3.5} className="pointer-events-none absolute inset-0 m-auto hidden size-3.5 text-white peer-checked:block" />
+                </span>
+
                 <Link
                     to={`/tasks/${task.id}`}
-                    className="flex min-w-0 flex-1 items-center justify-between gap-3"
+                    className="flex min-w-0 flex-1 items-center justify-between gap-2.5"
                 >
                     <div className="min-w-0">
                         <span
-                            className={clsx("wrap-anywhere", task.completed && "line-through text-gray-400 dark:text-gray-500")}
+                            className={clsx("font-semibold wrap-anywhere", task.completed && "line-through text-gray-500 dark:text-gray-400")}
                         >
                             {task.title}
                         </span>
 
-                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                            {task.dueDate && (
-                                <p className={clsx("text-xs whitespace-nowrap sm:text-sm", overdue ? "text-red-600 dark:text-red-400" : "text-gray-500 dark:text-gray-400")}>
-                                    {overdue && "Terlambat · "}
-                                    {displayDate(task.dueDate)}
-                                </p>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
+                            {/* di HP cukup benderanya; teksnya tetap dibaca pembaca layar */}
+                            <span className={clsx(metaClasses, "font-semibold", !task.completed && priorityTexts[task.priority])}>
+                                <Flag aria-hidden="true" className="size-3.5 fill-current" />
+                                <span className="sr-only sm:not-sr-only">{priorityLabels[task.priority]}</span>
+                            </span>
+
+                            {category && (
+                                <span className={metaClasses}>
+                                    <Tag aria-hidden="true" className="size-3.5" />
+                                    {category.name}
+                                </span>
                             )}
 
-                            {/* di HP, prioritas ditunjukkan garis warna di kiri kartu; teks ini untuk pembaca layar */}
-                            <span className="sr-only sm:hidden">Prioritas {priorityLabels[task.priority].toLowerCase()}</span>
-
-                            <CategoryBadge categoryId={task.categoryId} />
-
-                            {(task.subtaskCount ?? 0) > 0 && (
-                                <span className="inline-flex items-center gap-1 text-xs whitespace-nowrap text-gray-500 sm:text-sm dark:text-gray-400">
-                                    <ListChecks aria-hidden="true" className="size-3.5" />
-                                    {task.subtaskDone}/{task.subtaskCount}
-                                    <span className="sr-only">langkah selesai</span>
+                            {due && (
+                                <span className={clsx(metaClasses, overdue && "font-semibold text-red-600 dark:text-red-400")}>
+                                    <CalendarDays aria-hidden="true" className="size-3.5" />
+                                    <span className="sm:hidden">{due.short}</span>
+                                    <span className="hidden sm:inline">{due.full}</span>
                                 </span>
                             )}
                         </div>
                     </div>
 
-                    <span className="hidden shrink-0 sm:block">
-                        <Badge priority={task.priority} />
-                    </span>
+                    {(task.subtaskCount ?? 0) > 0 && (
+                        <ProgressRing done={task.subtaskDone ?? 0} total={task.subtaskCount ?? 0} label="langkah selesai" />
+                    )}
                 </Link>
 
                 <button
                     type="button"
                     onClick={() => onDelete(task.id)}
                     aria-label={`Hapus ${task.title}`}
-                    className="cursor-pointer rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
+                    className="cursor-pointer rounded-md p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600 sm:p-2 dark:text-gray-500 dark:hover:bg-red-950 dark:hover:text-red-400"
                 >
                     <Trash2 aria-hidden="true" className="size-4" />
                 </button>

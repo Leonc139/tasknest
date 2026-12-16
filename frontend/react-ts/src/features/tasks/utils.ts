@@ -1,6 +1,6 @@
 import type { Task } from "@/features/tasks/schema";
 import type { SortOption } from "@/features/tasks/store";
-import { formatDate } from "@/lib/date";
+import { formatDate, parseDate } from "@/lib/date";
 
 export function isOverdue(task: Task): boolean {
     if (task.dueDate === null || task.completed) return false;
@@ -30,4 +30,25 @@ export function sortTasks(tasks: Task[], sort: SortOption): Task[] {
             return copy.sort((a, b) => rank[a.priority] - rank[b.priority]);
         }
     }
+}
+
+// teks tenggat di kartu: `full` untuk layar lebar, `short` untuk HP
+export function dueLabel(task: Task, today = new Date()): { full: string, short: string } | null {
+    const due = task.dueDate ? parseDate(task.dueDate) : undefined;
+    if (!due) return null;
+
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const days = Math.round((due.getTime() - start.getTime()) / 86_400_000);
+    const date = due.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        ...(due.getFullYear() !== start.getFullYear() && { year: "numeric" }),
+    });
+
+    // tugas selesai cukup tanggalnya saja
+    if (task.completed) return { full: date, short: date };
+    if (days < 0) return { full: `Terlambat ${-days} hari`, short: `Telat ${-days} hari` };
+
+    const near = ["Hari ini", "Besok"][days];
+    return near ? { full: `${near} · ${date}`, short: near } : { full: date, short: date };
 }

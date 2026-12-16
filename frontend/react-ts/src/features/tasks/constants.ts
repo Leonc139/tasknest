@@ -6,11 +6,11 @@ export const priorityStyles: Record<Task["priority"], string> = {
     high: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
 };
 
-// batas kiri kartu tugas, supaya prioritas terbaca sekilas
-export const priorityBorders: Record<Task["priority"], string> = {
-    low: "border-l-green-500 dark:border-l-green-400",
-    medium: "border-l-amber-500 dark:border-l-amber-400",
-    high: "border-l-red-500 dark:border-l-red-400",
+// teks dan bendera prioritas di kartu tugas
+export const priorityTexts: Record<Task["priority"], string> = {
+    low: "text-green-700 dark:text-green-400",
+    medium: "text-amber-700 dark:text-amber-400",
+    high: "text-red-700 dark:text-red-400",
 };
 
 // titik/garis warna prioritas (dipakai di form dan halaman detail)

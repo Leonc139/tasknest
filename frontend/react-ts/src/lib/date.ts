@@ -16,6 +16,6 @@ export function formatDate(date: Date): string {
 export function displayDate(value: string): string {
     const date = parseDate(value);
     return date
-        ? date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+        ? date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
         : "";
 }
